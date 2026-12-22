@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}Appointments | {{ CLINIC_APP_NAME }}{% endblock %}
+
+{% block content %}
+  <div class="welcome-banner mb-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+      <div>
+        <span class="status-badge status-badge-ready mb-2">Appointments Module Initialized</span>
+        <h2 class="h4 fw-bold mb-1">Appointments Management Foundation</h2>
+        <p class="text-muted mb-0">
+          Scheduling foundation linking patients, clinic staff, and periodontal treatments via Django ORM.
+        </p>
+      </div>
+      <div class="d-flex gap-2">
+        <a href="{% url 'core:dashboard' %}" class="btn btn-outline-secondary btn-sm">
+          <i class="bi bi-arrow-left me-1"></i>Dashboard
+        </a>
+        {% if user.is_staff %}
+          <a href="{% url 'admin:appointments_appointment_changelist' %}" class="btn btn-primary btn-sm">
+            <i class="bi bi-sliders me-1"></i>Manage in Admin
+          </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-3 mb-4">
+    <div class="col-12 col-sm-4">
+      <div class="metric-card">
+        <div class="metric-label">Total Appointments</div>
+        <div class="metric-value">{{ total_appointments }}</div>
+      </div>
+    </div>
+    <div class="col-12 col-sm-4">
+      <div class="metric-card">
+        <div class="metric-label">Scheduled</div>
+        <div class="metric-value">{{ scheduled_appointments }}</div>
+      </div>
+    </div>
+    <div class="col-12 col-sm-4">
+      <div class="metric-card">
+        <div class="metric-label">Confirmed</div>
+        <div class="metric-value">{{ confirmed_appointments }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="clinic-card">
+    <div class="clinic-card-header">
+      <h3 class="clinic-card-title">Recent Appointments Preview</h3>
+      <span class="small text-muted">Week 1 Foundation</span>
+    </div>
+    <div class="clinic-card-body p-0">
+      {% if appointments %}
+        <div class="table-responsive">
+          <table class="table table-hover mb-0">
+            <thead>
+              <tr>
+                <th>Patient</th>
+                <th>Clinician</th>
+                <th>Treatment</th>
+                <th>Scheduled At (IST)</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for appointment in appointments %}
+                <tr>
+                  <td class="fw-medium">{{ appointment.patient.full_name }}</td>
+                  <td>{{ appointment.staff_member.full_name|default:"Unassigned" }}</td>
+                  <td>{{ appointment.treatment.name|default:"General Consultation" }}</td>
+                  <td>{{ appointment.scheduled_at|date:"d M Y, h:i A" }}</td>
+                  <td>
+                    <span class="status-badge status-badge-protected">
+                      {{ appointment.get_status_display }}
+                    </span>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <div class="empty-state">
+          <div class="empty-state-icon"><i class="bi bi-calendar2-check"></i></div>
+          <h4 class="h6 fw-bold text-dark">No Appointments Scheduled Yet</h4>
+          <p class="small mb-0">
+            The <code>Appointment</code> model, forms, and admin registration are initialized and ready for upcoming scheduling workflows.
+          </p>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

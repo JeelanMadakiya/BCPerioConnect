@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}Patients | {{ CLINIC_APP_NAME }}{% endblock %}
+
+{% block content %}
+  <div class="welcome-banner mb-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+      <div>
+        <span class="status-badge status-badge-ready mb-2">Patients Module Initialized</span>
+        <h2 class="h4 fw-bold mb-1">Patient Records Foundation</h2>
+        <p class="text-muted mb-0">
+          Secure, authenticated registry structure prepared for periodontal patient demographics and medical histories.
+        </p>
+      </div>
+      <div class="d-flex gap-2">
+        <a href="{% url 'core:dashboard' %}" class="btn btn-outline-secondary btn-sm">
+          <i class="bi bi-arrow-left me-1"></i>Dashboard
+        </a>
+        {% if user.is_staff %}
+          <a href="{% url 'admin:patients_patient_changelist' %}" class="btn btn-primary btn-sm">
+            <i class="bi bi-sliders me-1"></i>Manage in Admin
+          </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-3 mb-4">
+    <div class="col-12 col-sm-6">
+      <div class="metric-card">
+        <div class="metric-label">Total Registered Patients</div>
+        <div class="metric-value">{{ total_patients }}</div>
+      </div>
+    </div>
+    <div class="col-12 col-sm-6">
+      <div class="metric-card">
+        <div class="metric-label">Active Patient Records</div>
+        <div class="metric-value">{{ active_patients }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="clinic-card">
+    <div class="clinic-card-header">
+      <h3 class="clinic-card-title">Patient Directory Preview</h3>
+      <span class="small text-muted">Week 1 Foundation</span>
+    </div>
+    <div class="clinic-card-body p-0">
+      {% if patients %}
+        <div class="table-responsive">
+          <table class="table table-hover mb-0">
+            <thead>
+              <tr>
+                <th>Patient ID</th>
+                <th>Full Name</th>
+                <th>Gender</th>
+                <th>Phone</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for patient in patients %}
+                <tr>
+                  <td><code>{{ patient.patient_id }}</code></td>
+                  <td class="fw-medium">{{ patient.full_name }}</td>
+                  <td>{{ patient.get_gender_display }}</td>
+                  <td>{{ patient.phone|default:"-" }}</td>
+                  <td>
+                    {% if patient.is_active %}
+                      <span class="status-badge status-badge-ready">Active</span>
+                    {% else %}
+                      <span class="status-badge status-badge-warning">Inactive</span>
+                    {% endif %}
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <div class="empty-state">
+          <div class="empty-state-icon"><i class="bi bi-people"></i></div>
+          <h4 class="h6 fw-bold text-dark">No Patient Records Yet</h4>
+          <p class="small mb-0">
+            The <code>Patient</code> model, forms, and admin configuration are active. Full patient intake and clinical charting will build on this foundation.
+          </p>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

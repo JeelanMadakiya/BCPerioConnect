@@ -1,0 +1,72 @@
+<header class="app-header">
+  <div class="header-left">
+    <button
+      id="sidebarToggleBtn"
+      type="button"
+      class="btn btn-sm btn-outline-secondary d-lg-none"
+      aria-controls="appSidebar"
+      aria-expanded="false"
+      aria-label="Open navigation menu"
+    >
+      <i class="bi bi-list fs-5"></i>
+    </button>
+    <div>
+      <h1 class="header-page-title">{{ page_title|default:"Dashboard" }}</h1>
+    </div>
+  </div>
+
+  <div class="header-right">
+    <span class="header-meta-pill" title="Clinic Local Date & Time (IST)">
+      <i class="bi bi-clock"></i>
+      <span>{{ SYSTEM_INFO.local_time|date:"d M Y, h:i A" }} IST</span>
+    </span>
+
+    {% if user.is_authenticated %}
+      <div class="dropdown">
+        <button
+          class="btn btn-sm btn-outline-secondary dropdown-toggle d-flex align-items-center gap-2"
+          type="button"
+          id="userMenuDropdown"
+          data-bs-toggle="dropdown"
+          aria-expanded="false"
+        >
+          <i class="bi bi-person-circle"></i>
+          <span class="d-none d-sm-inline">{{ user.get_full_name|default:user.username }}</span>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end shadow-sm" aria-labelledby="userMenuDropdown">
+          <li>
+            <span class="dropdown-item-text small text-muted">
+              Signed in as <strong>{{ user.username }}</strong>
+            </span>
+          </li>
+          <li><hr class="dropdown-divider"></li>
+          <li>
+            <a class="dropdown-item" href="{% url 'accounts:profile' %}">
+              <i class="bi bi-person-gear me-2"></i>Account Settings
+            </a>
+          </li>
+          {% if user.is_staff %}
+            <li>
+              <a class="dropdown-item" href="{% url 'admin:index' %}">
+                <i class="bi bi-sliders me-2"></i>Django Admin
+              </a>
+            </li>
+          {% endif %}
+          <li><hr class="dropdown-divider"></li>
+          <li>
+            <form method="post" action="{% url 'accounts:logout' %}" class="px-2">
+              {% csrf_token %}
+              <button type="submit" class="dropdown-item text-danger rounded">
+                <i class="bi bi-box-arrow-right me-2"></i>Sign Out
+              </button>
+            </form>
+          </li>
+        </ul>
+      </div>
+    {% else %}
+      <a href="{% url 'accounts:login' %}" class="btn btn-sm btn-primary">
+        <i class="bi bi-box-arrow-in-right me-1"></i>Sign In
+      </a>
+    {% endif %}
+  </div>
+</header>

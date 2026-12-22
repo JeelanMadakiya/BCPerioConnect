@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block title %}Account &amp; Access | {{ CLINIC_APP_NAME }}{% endblock %}
+
+{% block content %}
+  <div class="row g-4">
+    <!-- Account Summary -->
+    <div class="col-12 col-lg-4">
+      <div class="clinic-card h-100">
+        <div class="clinic-card-header">
+          <h2 class="clinic-card-title">Account Summary</h2>
+          <span class="status-badge status-badge-ready">Active</span>
+        </div>
+        <div class="clinic-card-body">
+          <div class="d-flex align-items-center gap-3 mb-4">
+            <span class="user-avatar-initials" style="width: 52px; height: 52px; font-size: 1.1rem;">
+              {{ user.first_name|default:user.username|slice:":1"|upper }}{{ user.last_name|slice:":1"|upper }}
+            </span>
+            <div class="min-w-0">
+              <div class="fw-bold text-truncate">{{ user.get_full_name|default:user.username }}</div>
+              <div class="small text-muted text-truncate">@{{ user.username }}</div>
+            </div>
+          </div>
+
+          <div class="sysinfo-list mb-4">
+            <div class="sysinfo-row">
+              <span class="sysinfo-key">Role</span>
+              <span class="sysinfo-val">{{ profile.get_role_display }}</span>
+            </div>
+            <div class="sysinfo-row">
+              <span class="sysinfo-key">Verification</span>
+              <span class="sysinfo-val">
+                {% if profile.is_verified %}Verified{% else %}Pending Verification{% endif %}
+              </span>
+            </div>
+            <div class="sysinfo-row">
+              <span class="sysinfo-key">Admin Access</span>
+              <span class="sysinfo-val">{% if user.is_staff %}Staff / Admin{% else %}Standard{% endif %}</span>
+            </div>
+            <div class="sysinfo-row">
+              <span class="sysinfo-key">Joined</span>
+              <span class="sysinfo-val">{{ user.date_joined|date:"d M Y" }}</span>
+            </div>
+          </div>
+
+          <form method="post" action="{% url 'accounts:logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-outline-danger btn-sm w-100">
+              <i class="bi bi-box-arrow-right me-1"></i>Sign Out of Session
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Update Profile Form -->
+    <div class="col-12 col-lg-8">
+      <div class="clinic-card">
+        <div class="clinic-card-header">
+          <div>
+            <h2 class="clinic-card-title">Update Profile Details</h2>
+            <p class="small text-muted mb-0">Keep your clinic contact details up to date.</p>
+          </div>
+        </div>
+        <div class="clinic-card-body">
+          <form method="post" novalidate>
+            {% csrf_token %}
+
+            <div class="row g-3">
+              <div class="col-12 col-sm-6">
+                <label for="{{ account_form.first_name.id_for_label }}" class="form-label">First Name *</label>
+                {{ account_form.first_name }}
+                {% for error in account_form.first_name.errors %}
+                  <div class="invalid-feedback d-block">{{ error }}</div>
+                {% endfor %}
+              </div>
+
+              <div class="col-12 col-sm-6">
+                <label for="{{ account_form.last_name.id_for_label }}" class="form-label">Last Name *</label>
+                {{ account_form.last_name }}
+                {% for error in account_form.last_name.errors %}
+                  <div class="invalid-feedback d-block">{{ error }}</div>
+                {% endfor %}
+              </div>
+
+              <div class="col-12">
+                <label for="{{ account_form.email.id_for_label }}" class="form-label">Email Address *</label>
+                {{ account_form.email }}
+                {% for error in account_form.email.errors %}
+                  <div class="invalid-feedback d-block">{{ error }}</div>
+                {% endfor %}
+              </div>
+
+              <div class="col-12 col-sm-6">
+                <label for="{{ profile_form.department.id_for_label }}" class="form-label">Department</label>
+                {{ profile_form.department }}
+                {% for error in profile_form.department.errors %}
+                  <div class="invalid-feedback d-block">{{ error }}</div>
+                {% endfor %}
+              </div>
+
+              <div class="col-12 col-sm-6">
+                <label for="{{ profile_form.phone.id_for_label }}" class="form-label">Phone Number</label>
+                {{ profile_form.phone }}
+                {% for error in profile_form.phone.errors %}
+                  <div class="invalid-feedback d-block">{{ error }}</div>
+                {% endfor %}
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-end gap-2 mt-4">
+              <a href="{% url 'core:dashboard' %}" class="btn btn-outline-secondary">Back to Dashboard</a>
+              <button type="submit" class="btn btn-primary">
+                <i class="bi bi-save me-1"></i>Save Changes
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

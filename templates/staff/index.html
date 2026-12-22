@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}Staff | {{ CLINIC_APP_NAME }}{% endblock %}
+
+{% block content %}
+  <div class="welcome-banner mb-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+      <div>
+        <span class="status-badge status-badge-ready mb-2">Staff Module Initialized</span>
+        <h2 class="h4 fw-bold mb-1">Clinic Staff Management Foundation</h2>
+        <p class="text-muted mb-0">
+          Directory foundation for periodontists, dentists, dental hygienists, assistants, and front-desk staff.
+        </p>
+      </div>
+      <div class="d-flex gap-2">
+        <a href="{% url 'core:dashboard' %}" class="btn btn-outline-secondary btn-sm">
+          <i class="bi bi-arrow-left me-1"></i>Dashboard
+        </a>
+        {% if user.is_staff %}
+          <a href="{% url 'admin:staff_staffmember_changelist' %}" class="btn btn-primary btn-sm">
+            <i class="bi bi-sliders me-1"></i>Manage in Admin
+          </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-3 mb-4">
+    <div class="col-12 col-sm-4">
+      <div class="metric-card">
+        <div class="metric-label">Total Staff Profiles</div>
+        <div class="metric-value">{{ total_staff }}</div>
+      </div>
+    </div>
+    <div class="col-12 col-sm-4">
+      <div class="metric-card">
+        <div class="metric-label">Active Staff</div>
+        <div class="metric-value">{{ active_staff }}</div>
+      </div>
+    </div>
+    <div class="col-12 col-sm-4">
+      <div class="metric-card">
+        <div class="metric-label">Configured Roles</div>
+        <div class="metric-value">{{ role_count }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="clinic-card">
+    <div class="clinic-card-header">
+      <h3 class="clinic-card-title">Clinic Team Preview</h3>
+      <span class="small text-muted">Week 1 Foundation</span>
+    </div>
+    <div class="clinic-card-body p-0">
+      {% if staff_members %}
+        <div class="table-responsive">
+          <table class="table table-hover mb-0">
+            <thead>
+              <tr>
+                <th>Employee ID</th>
+                <th>Name</th>
+                <th>Role</th>
+                <th>Department</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for member in staff_members %}
+                <tr>
+                  <td><code>{{ member.employee_id }}</code></td>
+                  <td class="fw-medium">{{ member.full_name }}</td>
+                  <td>{{ member.get_role_display }}</td>
+                  <td>{{ member.department }}</td>
+                  <td>
+                    {% if member.is_active %}
+                      <span class="status-badge status-badge-ready">Active</span>
+                    {% else %}
+                      <span class="status-badge status-badge-warning">Inactive</span>
+                    {% endif %}
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <div class="empty-state">
+          <div class="empty-state-icon"><i class="bi bi-person-badge"></i></div>
+          <h4 class="h6 fw-bold text-dark">No Staff Profiles Added Yet</h4>
+          <p class="small mb-0">
+            The <code>StaffMember</code> model, forms, and admin configuration are active and ready for clinic team management.
+          </p>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,316 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | {{ CLINIC_APP_NAME }}{% endblock %}
+
+{% block content %}
+  <!-- Welcome Section -->
+  <section class="welcome-banner mb-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+      <div>
+        <div class="d-flex align-items-center gap-2 mb-1">
+          <span class="status-badge status-badge-ready">
+            <i class="bi bi-check-circle"></i> Week 1 Foundation Active
+          </span>
+          <span class="small text-muted">{{ CLINIC_APP_NAME }}</span>
+        </div>
+        {% if user.is_authenticated %}
+          <h2 class="h4 fw-bold mb-1">
+            Welcome, {{ user.get_full_name|default:user.username }}
+          </h2>
+          <p class="text-muted mb-0">
+            All seven clinic modules are initialized and connected to the Django ORM. Use the sidebar or module cards below to navigate.
+          </p>
+        {% else %}
+          <h2 class="h4 fw-bold mb-1">Welcome to {{ CLINIC_APP_NAME }}</h2>
+          <p class="text-muted mb-0">
+            {{ CLINIC_TAGLINE }}. Sign in with your clinic account to access protected patient, appointment, treatment, referral, and staff modules.
+          </p>
+        {% endif %}
+      </div>
+      <div class="d-flex flex-wrap gap-2">
+        {% if user.is_authenticated %}
+          <a href="{% url 'accounts:profile' %}" class="btn btn-outline-primary">
+            <i class="bi bi-person-gear me-1"></i>My Account
+          </a>
+          {% if user.is_staff %}
+            <a href="{% url 'admin:index' %}" class="btn btn-primary">
+              <i class="bi bi-sliders me-1"></i>Admin Panel
+            </a>
+          {% endif %}
+        {% else %}
+          <a href="{% url 'accounts:login' %}" class="btn btn-primary">
+            <i class="bi bi-box-arrow-in-right me-1"></i>Sign In
+          </a>
+          <a href="{% url 'accounts:register' %}" class="btn btn-outline-primary">
+            <i class="bi bi-person-plus me-1"></i>Create Account
+          </a>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Dashboard Overview Metrics -->
+  <section class="mb-4" aria-label="Dashboard Overview">
+    <div class="row g-3">
+      <div class="col-6 col-md-4 col-xl-2">
+        <div class="metric-card h-100">
+          <div class="metric-label">Clinic Modules</div>
+          <div class="metric-value">7</div>
+          <div class="small text-muted">Registered apps</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-xl-2">
+        <div class="metric-card h-100">
+          <div class="metric-label">Patients</div>
+          <div class="metric-value">
+            {% if module_counts is not None %}{{ module_counts.patients }}{% else %}&mdash;{% endif %}
+          </div>
+          <div class="small text-muted">
+            {% if module_counts is not None %}Total records{% else %}Sign in to view{% endif %}
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-xl-2">
+        <div class="metric-card h-100">
+          <div class="metric-label">Appointments</div>
+          <div class="metric-value">
+            {% if module_counts is not None %}{{ module_counts.appointments }}{% else %}&mdash;{% endif %}
+          </div>
+          <div class="small text-muted">
+            {% if module_counts is not None %}Total scheduled{% else %}Sign in to view{% endif %}
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-xl-2">
+        <div class="metric-card h-100">
+          <div class="metric-label">Treatments</div>
+          <div class="metric-value">
+            {% if module_counts is not None %}{{ module_counts.treatments }}{% else %}&mdash;{% endif %}
+          </div>
+          <div class="small text-muted">
+            {% if module_counts is not None %}Catalog items{% else %}Sign in to view{% endif %}
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-xl-2">
+        <div class="metric-card h-100">
+          <div class="metric-label">Referrals</div>
+          <div class="metric-value">
+            {% if module_counts is not None %}{{ module_counts.referrals }}{% else %}&mdash;{% endif %}
+          </div>
+          <div class="small text-muted">
+            {% if module_counts is not None %}Logged referrals{% else %}Sign in to view{% endif %}
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-xl-2">
+        <div class="metric-card h-100">
+          <div class="metric-label">Staff</div>
+          <div class="metric-value">
+            {% if module_counts is not None %}{{ module_counts.staff }}{% else %}&mdash;{% endif %}
+          </div>
+          <div class="small text-muted">
+            {% if module_counts is not None %}Team profiles{% else %}Sign in to view{% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content Grid: Module Cards + Right Column -->
+  <div class="row g-4">
+    <!-- Module Navigation Cards -->
+    <div class="col-12 col-xl-8">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="h6 fw-semibold text-uppercase text-muted mb-0" style="letter-spacing: 0.04em;">
+          Clinic Modules
+        </h3>
+        <span class="small text-muted">All 7 applications configured</span>
+      </div>
+
+      <div class="row g-3">
+        {% for item in MODULE_NAVIGATION %}
+          <div class="col-12 col-sm-6">
+            <div class="module-card">
+              <div>
+                <div class="d-flex align-items-start justify-content-between gap-2 mb-3">
+                  <div class="d-flex align-items-center gap-3">
+                    <span class="module-icon-box">
+                      <i class="bi {{ item.icon }}"></i>
+                    </span>
+                    <div>
+                      <h4 class="h6 fw-bold mb-0">{{ item.name }}</h4>
+                      <span class="small text-muted">{{ item.phase_note }}</span>
+                    </div>
+                  </div>
+                  {% if item.protected %}
+                    <span class="status-badge status-badge-protected">
+                      <i class="bi bi-shield-check"></i> Auth
+                    </span>
+                  {% else %}
+                    <span class="status-badge status-badge-ready">Open</span>
+                  {% endif %}
+                </div>
+                <p class="small text-muted mb-3">{{ item.short_description }}</p>
+              </div>
+
+              <div class="d-flex align-items-center justify-content-between pt-2 border-top">
+                <code class="small text-muted">{{ item.path_prefix }}</code>
+                <a href="{% url item.url_name %}" class="btn btn-sm btn-outline-primary">
+                  Open Module <i class="bi bi-arrow-right ms-1"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Sidebar Column: Account Section, Quick Access, System Info -->
+    <div class="col-12 col-xl-4">
+      <div class="d-flex flex-column gap-4">
+        <!-- User / Account Section -->
+        <div class="clinic-card">
+          <div class="clinic-card-header">
+            <h3 class="clinic-card-title">
+              <i class="bi bi-person-circle me-2 text-primary"></i>User &amp; Account
+            </h3>
+            {% if user.is_authenticated %}
+              <span class="status-badge status-badge-ready">Signed In</span>
+            {% else %}
+              <span class="status-badge status-badge-warning">Guest</span>
+            {% endif %}
+          </div>
+          <div class="clinic-card-body">
+            {% if user.is_authenticated %}
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <span class="user-avatar-initials" style="width: 44px; height: 44px; font-size: 0.95rem;">
+                  {{ user.first_name|default:user.username|slice:":1"|upper }}{{ user.last_name|slice:":1"|upper }}
+                </span>
+                <div class="min-w-0">
+                  <div class="fw-bold text-truncate">
+                    {{ user.get_full_name|default:user.username }}
+                  </div>
+                  <div class="small text-muted text-truncate">{{ user.email|default:"No email set" }}</div>
+                </div>
+              </div>
+              <div class="sysinfo-list mb-3">
+                <div class="sysinfo-row">
+                  <span class="sysinfo-key">Username</span>
+                  <span class="sysinfo-val">{{ user.username }}</span>
+                </div>
+                <div class="sysinfo-row">
+                  <span class="sysinfo-key">Clinic Role</span>
+                  <span class="sysinfo-val">
+                    {% if user.profile %}{{ user.profile.get_role_display }}{% else %}Staff{% endif %}
+                  </span>
+                </div>
+                <div class="sysinfo-row">
+                  <span class="sysinfo-key">Admin Access</span>
+                  <span class="sysinfo-val">{% if user.is_staff %}Enabled{% else %}Standard User{% endif %}</span>
+                </div>
+              </div>
+              <div class="d-flex gap-2">
+                <a href="{% url 'accounts:profile' %}" class="btn btn-sm btn-outline-primary flex-fill">
+                  Manage Profile
+                </a>
+                <form method="post" action="{% url 'accounts:logout' %}" class="flex-fill">
+                  {% csrf_token %}
+                  <button type="submit" class="btn btn-sm btn-outline-danger w-100">
+                    Sign Out
+                  </button>
+                </form>
+              </div>
+            {% else %}
+              <p class="small text-muted mb-3">
+                You are viewing the public dashboard overview. Sign in or register an account to access protected clinic modules.
+              </p>
+              <div class="d-grid gap-2">
+                <a href="{% url 'accounts:login' %}" class="btn btn-primary btn-sm">
+                  <i class="bi bi-box-arrow-in-right me-1"></i>Sign In to BCPerioConnect
+                </a>
+                <a href="{% url 'accounts:register' %}" class="btn btn-outline-primary btn-sm">
+                  <i class="bi bi-person-plus me-1"></i>Register Clinic Account
+                </a>
+              </div>
+            {% endif %}
+          </div>
+        </div>
+
+        <!-- Quick-Access Links -->
+        <div class="clinic-card">
+          <div class="clinic-card-header">
+            <h3 class="clinic-card-title">
+              <i class="bi bi-lightning-charge me-2 text-primary"></i>Quick Access
+            </h3>
+          </div>
+          <div class="clinic-card-body">
+            <div class="d-flex flex-column gap-2">
+              <a href="{% url 'patients:index' %}" class="quick-link-item">
+                <span><i class="bi bi-people me-2"></i>Patients Directory</span>
+                <i class="bi bi-chevron-right small"></i>
+              </a>
+              <a href="{% url 'appointments:index' %}" class="quick-link-item">
+                <span><i class="bi bi-calendar2-check me-2"></i>Appointments Workspace</span>
+                <i class="bi bi-chevron-right small"></i>
+              </a>
+              <a href="{% url 'treatments:index' %}" class="quick-link-item">
+                <span><i class="bi bi-clipboard2-pulse me-2"></i>Treatments Catalog</span>
+                <i class="bi bi-chevron-right small"></i>
+              </a>
+              <a href="{% url 'referrals:index' %}" class="quick-link-item">
+                <span><i class="bi bi-arrow-left-right me-2"></i>Patient Referrals</span>
+                <i class="bi bi-chevron-right small"></i>
+              </a>
+              <a href="{% url 'staff:index' %}" class="quick-link-item">
+                <span><i class="bi bi-person-badge me-2"></i>Staff Directory</span>
+                <i class="bi bi-chevron-right small"></i>
+              </a>
+              <a href="{% url 'admin:index' %}" class="quick-link-item">
+                <span><i class="bi bi-sliders me-2"></i>Django Admin Panel</span>
+                <i class="bi bi-box-arrow-up-right small"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Basic System Information -->
+        <div class="clinic-card">
+          <div class="clinic-card-header">
+            <h3 class="clinic-card-title">
+              <i class="bi bi-hdd-stack me-2 text-primary"></i>System Information
+            </h3>
+          </div>
+          <div class="clinic-card-body">
+            <div class="sysinfo-list">
+              <div class="sysinfo-row">
+                <span class="sysinfo-key">Application</span>
+                <span class="sysinfo-val">{{ CLINIC_APP_NAME }}</span>
+              </div>
+              <div class="sysinfo-row">
+                <span class="sysinfo-key">Release Stage</span>
+                <span class="sysinfo-val">{{ CLINIC_VERSION }}</span>
+              </div>
+              <div class="sysinfo-row">
+                <span class="sysinfo-key">Framework</span>
+                <span class="sysinfo-val">Django {{ SYSTEM_INFO.django_version }}</span>
+              </div>
+              <div class="sysinfo-row">
+                <span class="sysinfo-key">Python Runtime</span>
+                <span class="sysinfo-val">{{ SYSTEM_INFO.python_version }}</span>
+              </div>
+              <div class="sysinfo-row">
+                <span class="sysinfo-key">Database</span>
+                <span class="sysinfo-val">{{ SYSTEM_INFO.database_engine }}</span>
+              </div>
+              <div class="sysinfo-row">
+                <span class="sysinfo-key">Timezone / Locale</span>
+                <span class="sysinfo-val">{{ SYSTEM_INFO.timezone }} ({{ SYSTEM_INFO.language }})</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

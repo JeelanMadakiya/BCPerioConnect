@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Sign In | {{ CLINIC_APP_NAME }}{% endblock %}
+
+{% block content %}
+  <div class="auth-wrapper">
+    <div class="clinic-card">
+      <div class="clinic-card-header">
+        <div>
+          <h2 class="clinic-card-title mb-1">Sign In to {{ CLINIC_APP_NAME }}</h2>
+          <p class="small text-muted mb-0">Enter your clinic credentials to access protected modules.</p>
+        </div>
+        <span class="module-icon-box">
+          <i class="bi bi-shield-lock"></i>
+        </span>
+      </div>
+
+      <div class="clinic-card-body">
+        {% if next and not user.is_authenticated %}
+          <div class="alert alert-info small py-2 mb-3">
+            <i class="bi bi-info-circle me-1"></i>
+            Please sign in to access the requested clinic page.
+          </div>
+        {% endif %}
+
+        {% if form.non_field_errors %}
+          <div class="alert alert-danger small py-2 mb-3" role="alert">
+            {% for error in form.non_field_errors %}
+              <div>{{ error }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        <form method="post" novalidate>
+          {% csrf_token %}
+          {% if next %}
+            <input type="hidden" name="next" value="{{ next }}">
+          {% endif %}
+
+          <div class="mb-3">
+            <label for="{{ form.username.id_for_label }}" class="form-label">
+              {{ form.username.label }}
+            </label>
+            {{ form.username }}
+            {% for error in form.username.errors %}
+              <div class="invalid-feedback d-block">{{ error }}</div>
+            {% endfor %}
+          </div>
+
+          <div class="mb-4">
+            <label for="{{ form.password.id_for_label }}" class="form-label">
+              {{ form.password.label }}
+            </label>
+            {{ form.password }}
+            {% for error in form.password.errors %}
+              <div class="invalid-feedback d-block">{{ error }}</div>
+            {% endfor %}
+          </div>
+
+          <div class="d-grid gap-2">
+            <button type="submit" class="btn btn-primary">
+              <i class="bi bi-box-arrow-in-right me-1"></i>Sign In
+            </button>
+          </div>
+        </form>
+
+        <hr class="my-4">
+
+        <div class="d-flex justify-content-between align-items-center small">
+          <span class="text-muted">Need a clinic account?</span>
+          <a href="{% url 'accounts:register' %}" class="fw-semibold">Create an account</a>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

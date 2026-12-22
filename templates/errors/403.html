@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Access Denied (403) | {{ CLINIC_APP_NAME }}{% endblock %}
+
+{% block content %}
+  <div class="error-wrapper">
+    <div class="clinic-card">
+      <div class="clinic-card-body py-5">
+        <div class="error-code mb-2">403</div>
+        <h2 class="h4 fw-bold mb-2">Access Denied</h2>
+        <p class="text-muted mb-4">
+          You do not have permission to view this clinic resource. Contact your administrator if you believe this is an error.
+        </p>
+        <a href="{% url 'core:dashboard' %}" class="btn btn-primary">
+          <i class="bi bi-house-door me-1"></i>Return to Dashboard
+        </a>
+      </div>
+    </div>
+  </div>
+{% endblock %}
