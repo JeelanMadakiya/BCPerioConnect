@@ -140,7 +140,7 @@ AUTH_PASSWORD_VALIDATORS = [
 # Authentication & Session Management
 LOGIN_URL = "accounts:login"
 LOGIN_REDIRECT_URL = "core:dashboard"
-LOGOUT_REDIRECT_URL = "core:dashboard"
+LOGOUT_REDIRECT_URL = "core:home"
 
 SESSION_ENGINE = "django.contrib.sessions.backends.db"
 SESSION_COOKIE_AGE = int(os.getenv("DJANGO_SESSION_COOKIE_AGE", 60 * 60 * 8))  # 8 hours
@@ -199,6 +199,8 @@ MAILERS = {
 
 
 # Clinic Application Metadata
-CLINIC_APP_NAME = "BCPerioConnect"
-CLINIC_TAGLINE = "Periodontal & Specialty Clinic Management"
-CLINIC_VERSION = "0.1.0 (Week 1 Foundation)"
+CLINIC_APP_NAME = os.getenv("CLINIC_NAME", "BCPerioConnect")
+CLINIC_TAGLINE = os.getenv(
+    "CLINIC_TAGLINE", "Periodontal Care & Dental Implant Specialty Clinic"
+)
+CLINIC_VERSION = "0.2.0 (Week 2 Public Website)"

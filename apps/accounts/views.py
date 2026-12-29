@@ -35,7 +35,7 @@ class ClinicLoginView(LoginView):
 class ClinicLogoutView(LogoutView):
     """POST-only logout view using Django's built-in LogoutView."""
 
-    next_page = reverse_lazy("core:dashboard")
+    next_page = reverse_lazy("core:home")
 
     def dispatch(self, request, *args, **kwargs):
         if request.method == "POST" and request.user.is_authenticated:

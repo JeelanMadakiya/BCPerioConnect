@@ -1,0 +1,137 @@
+{% extends "public/base_public.html" %}
+
+{% block title %}Patient Information | {{ CLINIC_PROFILE.name }}{% endblock %}
+
+{% block content %}
+  <section class="public-page-header">
+    <div class="container">
+      <span class="public-eyebrow">
+        <i class="bi bi-journal-medical"></i> Visitor &amp; New Patient Guide
+      </span>
+      <h1 class="public-hero-title mb-2">Patient Information</h1>
+      <p class="public-hero-lead mb-0">
+        {{ patient_info.welcome }}
+      </p>
+    </div>
+  </section>
+
+  <!-- Primary Patient Actions -->
+  <section class="public-section">
+    <div class="container">
+      <div class="row g-4 mb-5">
+        <div class="col-12 col-lg-6">
+          <div class="clinic-card h-100">
+            <div class="clinic-card-header">
+              <h2 class="clinic-card-title">
+                <i class="bi bi-bag-check me-2 text-primary"></i>What to Prepare Before Visiting
+              </h2>
+            </div>
+            <div class="clinic-card-body">
+              <ul class="info-list">
+                {% for item in patient_info.visit_preparation %}
+                  <li>
+                    <i class="bi bi-check-circle-fill"></i>
+                    <span class="text-muted">{{ item }}</span>
+                  </li>
+                {% endfor %}
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-6">
+          <div class="clinic-card h-100">
+            <div class="clinic-card-header">
+              <h2 class="clinic-card-title">
+                <i class="bi bi-calendar2-check me-2 text-primary"></i>General Appointment Guidance
+              </h2>
+            </div>
+            <div class="clinic-card-body d-flex flex-column justify-content-between">
+              <ul class="info-list mb-4">
+                {% for item in patient_info.appointment_guidance %}
+                  <li>
+                    <i class="bi bi-arrow-right-circle-fill"></i>
+                    <span class="text-muted">{{ item }}</span>
+                  </li>
+                {% endfor %}
+              </ul>
+
+              <div class="d-flex flex-wrap gap-2 pt-3 border-top">
+                <a href="{% url 'accounts:register' %}" class="btn btn-primary">
+                  <i class="bi bi-person-plus me-1"></i>Patient Registration
+                </a>
+                <a href="{% url 'appointments:request' %}" class="btn btn-outline-primary">
+                  <i class="bi bi-calendar2-plus me-1"></i>Request an Appointment
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- General Treatment Information Links -->
+      <div class="clinic-card mb-5">
+        <div class="clinic-card-header">
+          <h2 class="clinic-card-title">Explore Treatment Information</h2>
+        </div>
+        <div class="clinic-card-body">
+          <div class="row g-3">
+            <div class="col-12 col-md-4">
+              <a href="{% url 'core:periodontal_services' %}" class="quick-link-item h-100">
+                <span><i class="bi bi-clipboard2-pulse me-2"></i>Periodontal Services</span>
+                <i class="bi bi-chevron-right small"></i>
+              </a>
+            </div>
+            <div class="col-12 col-md-4">
+              <a href="{% url 'core:dental_implants' %}" class="quick-link-item h-100">
+                <span><i class="bi bi-layers me-2"></i>Dental Implants Guide</span>
+                <i class="bi bi-chevron-right small"></i>
+              </a>
+            </div>
+            <div class="col-12 col-md-4">
+              <a href="{% url 'core:treatment_information' %}" class="quick-link-item h-100">
+                <span><i class="bi bi-file-medical me-2"></i>All Treatment Categories</span>
+                <i class="bi bi-chevron-right small"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Frequently Asked Questions -->
+      <div class="mb-4">
+        <span class="text-uppercase small fw-semibold text-primary">Common Questions</span>
+        <h2 class="public-section-title mt-1">Frequently Asked Questions</h2>
+      </div>
+
+      <div class="accordion" id="patientFaqAccordion">
+        {% for faq in patient_info.faqs %}
+          <div class="accordion-item">
+            <h3 class="accordion-header" id="faqHeading{{ forloop.counter }}">
+              <button
+                class="accordion-button {% if not forloop.first %}collapsed{% endif %}"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#faqCollapse{{ forloop.counter }}"
+                aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}"
+                aria-controls="faqCollapse{{ forloop.counter }}"
+              >
+                {{ faq.question }}
+              </button>
+            </h3>
+            <div
+              id="faqCollapse{{ forloop.counter }}"
+              class="accordion-collapse collapse {% if forloop.first %}show{% endif %}"
+              aria-labelledby="faqHeading{{ forloop.counter }}"
+              data-bs-parent="#patientFaqAccordion"
+            >
+              <div class="accordion-body text-muted">
+                {{ faq.answer }}
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+{% endblock %}

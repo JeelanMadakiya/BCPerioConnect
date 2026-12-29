@@ -599,7 +599,297 @@ a:hover {
 }
 
 /* ==========================================================================
-   Responsive Behavior (Tablet & Mobile)
+   Week 2 Public Dental Clinic Website Components
+   ========================================================================== */
+
+.public-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #ffffff;
+}
+
+.public-main {
+  flex: 1 1 auto;
+}
+
+.public-topbar {
+  background-color: #132a36;
+  color: #d6e4eb;
+  font-size: 0.8125rem;
+  padding: 0.45rem 0;
+}
+
+.public-topbar a {
+  color: #eaf4f7;
+  font-weight: 500;
+}
+
+.public-topbar a:hover {
+  color: #99e2e8;
+}
+
+.public-navbar {
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--bcp-border);
+  padding: 0.75rem 0;
+}
+
+.public-navbar .navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--bcp-text);
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: -0.015em;
+  padding: 0;
+}
+
+.public-navbar .nav-link {
+  color: #2f4556;
+  font-weight: 500;
+  font-size: 0.9125rem;
+  padding: 0.45rem 0.7rem;
+  border-radius: 7px;
+  white-space: nowrap;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.public-navbar .nav-link:hover {
+  color: var(--bcp-primary);
+  background-color: #f2f7f9;
+}
+
+.public-navbar .nav-link.active {
+  color: var(--bcp-primary);
+  background-color: var(--bcp-primary-soft);
+  font-weight: 600;
+}
+
+.public-hero {
+  background-color: #f4f9fb;
+  border-bottom: 1px solid var(--bcp-border);
+  padding: 4.25rem 0;
+}
+
+.public-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--bcp-primary);
+  background-color: var(--bcp-primary-soft);
+  border: 1px solid var(--bcp-primary-border);
+  border-radius: 999px;
+  padding: 0.28rem 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.public-hero-title {
+  font-size: 2.35rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: #132836;
+  margin-bottom: 1rem;
+}
+
+.public-hero-lead {
+  font-size: 1.035rem;
+  color: #4b6070;
+  max-width: 58ch;
+  margin-bottom: 1.6rem;
+}
+
+.public-page-header {
+  background-color: #f4f9fb;
+  border-bottom: 1px solid var(--bcp-border);
+  padding: 3rem 0;
+}
+
+.public-section {
+  padding: 4rem 0;
+}
+
+.public-section-alt {
+  background-color: #f7fafc;
+  border-top: 1px solid #e6edf2;
+  border-bottom: 1px solid #e6edf2;
+}
+
+.public-section-title {
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #132836;
+  margin-bottom: 0.6rem;
+}
+
+.public-section-subtitle {
+  color: var(--bcp-text-muted);
+  max-width: 64ch;
+  margin-bottom: 0;
+}
+
+.public-media-frame {
+  background-color: #ffffff;
+  border: 1px solid var(--bcp-border);
+  border-radius: 14px;
+  padding: 0.65rem;
+  box-shadow: var(--bcp-shadow);
+}
+
+.public-media-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.public-media-caption {
+  font-size: 0.78rem;
+  color: var(--bcp-text-muted);
+  padding: 0.6rem 0.35rem 0.15rem;
+}
+
+.service-feature-card {
+  background-color: #ffffff;
+  border: 1px solid var(--bcp-border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--bcp-shadow-sm);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+.service-feature-card:hover {
+  border-color: var(--bcp-primary-border);
+  box-shadow: var(--bcp-shadow);
+  transform: translateY(-2px);
+}
+
+.step-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background-color: var(--bcp-primary);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.placeholder-notice {
+  background-color: #f8fbfc;
+  border: 1px dashed #9fc4cb;
+  border-radius: 10px;
+  padding: 0.9rem 1.1rem;
+  font-size: 0.875rem;
+  color: #36505e;
+}
+
+.info-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.info-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.45rem 0;
+}
+
+.info-list i {
+  color: var(--bcp-primary);
+  margin-top: 0.2rem;
+  flex-shrink: 0;
+}
+
+.cta-banner {
+  background-color: #132a36;
+  color: #ffffff;
+  border-radius: 14px;
+  padding: 2.5rem;
+}
+
+.cta-banner p {
+  color: #cde0e8;
+}
+
+.accordion-item {
+  border-color: var(--bcp-border);
+  border-radius: 10px !important;
+  overflow: hidden;
+  margin-bottom: 0.75rem;
+}
+
+.accordion-button:not(.collapsed) {
+  background-color: var(--bcp-primary-soft);
+  color: var(--bcp-primary-dark);
+  box-shadow: none;
+}
+
+.accordion-button:focus {
+  box-shadow: 0 0 0 0.2rem rgba(15, 107, 117, 0.16);
+}
+
+.public-footer {
+  background-color: #132a36;
+  color: #d1e1ea;
+  padding: 3.5rem 0 1.75rem;
+  font-size: 0.89rem;
+}
+
+.public-footer-heading {
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 1rem;
+}
+
+.public-footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.public-footer-links li {
+  margin-bottom: 0.5rem;
+}
+
+.public-footer-links a {
+  color: #c3d7e2;
+  transition: color 0.15s ease;
+}
+
+.public-footer-links a:hover {
+  color: #99e2e8;
+}
+
+.public-footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  margin-top: 2.25rem;
+  padding-top: 1.25rem;
+  font-size: 0.82rem;
+  color: #9fb8c7;
+}
+
+/* ==========================================================================
+   Responsive Behavior (Legacy Portal Fallbacks — Extended in responsive.css)
    ========================================================================== */
 
 @media (max-width: 991.98px) {

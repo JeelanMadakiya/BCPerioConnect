@@ -1,0 +1,191 @@
+{% extends "public/base_public.html" %}
+
+{% block title %}Contact | {{ CLINIC_PROFILE.name }}{% endblock %}
+
+{% block content %}
+  <section class="public-page-header">
+    <div class="container">
+      <span class="public-eyebrow">
+        <i class="bi bi-telephone"></i> Get in Touch
+      </span>
+      <h1 class="public-hero-title mb-2">Contact {{ CLINIC_PROFILE.name }}</h1>
+      <p class="public-hero-lead mb-0">
+        Reach out with general clinic inquiries, review clinic hours, or explore appointment request
+        options.
+      </p>
+    </div>
+  </section>
+
+  <section class="public-section">
+    <div class="container">
+      {% if CLINIC_PROFILE.has_placeholder_details %}
+        <div class="placeholder-notice mb-4">
+          <i class="bi bi-gear me-1 text-primary"></i>
+          <strong>Configurable Clinic Details:</strong> Contact address, phone number, email, and
+          opening hours below display safe placeholders until the clinic supplies official values
+          via environment configuration (<code>.env</code>) or <code>apps/core/clinic_config.py</code>.
+        </div>
+      {% endif %}
+
+      <div class="row g-4">
+        <!-- Clinic Contact Details & Hours -->
+        <div class="col-12 col-lg-5">
+          <div class="d-flex flex-column gap-4">
+            <div class="clinic-card">
+              <div class="clinic-card-header">
+                <h2 class="clinic-card-title">Clinic Contact Information</h2>
+              </div>
+              <div class="clinic-card-body">
+                <ul class="info-list">
+                  <li>
+                    <i class="bi bi-geo-alt-fill"></i>
+                    <div>
+                      <div class="fw-semibold small text-dark">Clinic Address</div>
+                      <div class="small text-muted">{{ CLINIC_PROFILE.address }}</div>
+                    </div>
+                  </li>
+                  <li>
+                    <i class="bi bi-telephone-fill"></i>
+                    <div>
+                      <div class="fw-semibold small text-dark">Phone Number</div>
+                      <div class="small text-muted">{{ CLINIC_PROFILE.phone }}</div>
+                    </div>
+                  </li>
+                  <li>
+                    <i class="bi bi-envelope-fill"></i>
+                    <div>
+                      <div class="fw-semibold small text-dark">Email Address</div>
+                      <div class="small text-muted">{{ CLINIC_PROFILE.email }}</div>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="clinic-card">
+              <div class="clinic-card-header">
+                <h2 class="clinic-card-title">Opening Hours</h2>
+              </div>
+              <div class="clinic-card-body">
+                <div class="sysinfo-list">
+                  {% for slot in CLINIC_PROFILE.opening_hours %}
+                    <div class="sysinfo-row">
+                      <span class="sysinfo-key">{{ slot.days }}</span>
+                      <span class="sysinfo-val small">{{ slot.hours }}</span>
+                    </div>
+                  {% endfor %}
+                </div>
+              </div>
+            </div>
+
+            <div class="clinic-card">
+              <div class="clinic-card-body">
+                <h3 class="h6 fw-bold mb-2">Looking to Request an Appointment?</h3>
+                <p class="small text-muted mb-3">
+                  Visit our Appointment Request page for patient registration and portal guidance.
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                  <a href="{% url 'appointments:request' %}" class="btn btn-primary btn-sm">
+                    <i class="bi bi-calendar2-plus me-1"></i>Request an Appointment
+                  </a>
+                  <a href="{% url 'accounts:register' %}" class="btn btn-outline-primary btn-sm">
+                    Patient Registration
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Django Contact Inquiry Form -->
+        <div class="col-12 col-lg-7">
+          <div class="clinic-card">
+            <div class="clinic-card-header">
+              <div>
+                <h2 class="clinic-card-title mb-1">Send a General Inquiry</h2>
+                <p class="small text-muted mb-0">
+                  Please do not submit sensitive personal medical records through this public form.
+                </p>
+              </div>
+            </div>
+            <div class="clinic-card-body">
+              {% if form.non_field_errors %}
+                <div class="alert alert-danger small py-2 mb-3" role="alert">
+                  {% for error in form.non_field_errors %}
+                    <div>{{ error }}</div>
+                  {% endfor %}
+                </div>
+              {% endif %}
+
+              <form method="post" action="{% url 'core:contact' %}" novalidate>
+                {% csrf_token %}
+
+                <div class="row g-3">
+                  <div class="col-12 col-sm-6">
+                    <label for="{{ form.name.id_for_label }}" class="form-label">
+                      {{ form.name.label }} *
+                    </label>
+                    {{ form.name }}
+                    {% for error in form.name.errors %}
+                      <div class="invalid-feedback d-block">{{ error }}</div>
+                    {% endfor %}
+                  </div>
+
+                  <div class="col-12 col-sm-6">
+                    <label for="{{ form.email.id_for_label }}" class="form-label">
+                      {{ form.email.label }} *
+                    </label>
+                    {{ form.email }}
+                    {% for error in form.email.errors %}
+                      <div class="invalid-feedback d-block">{{ error }}</div>
+                    {% endfor %}
+                  </div>
+
+                  <div class="col-12 col-sm-6">
+                    <label for="{{ form.phone.id_for_label }}" class="form-label">
+                      {{ form.phone.label }} *
+                    </label>
+                    {{ form.phone }}
+                    {% for error in form.phone.errors %}
+                      <div class="invalid-feedback d-block">{{ error }}</div>
+                    {% endfor %}
+                  </div>
+
+                  <div class="col-12 col-sm-6">
+                    <label for="{{ form.subject.id_for_label }}" class="form-label">
+                      {{ form.subject.label }} *
+                    </label>
+                    {{ form.subject }}
+                    {% for error in form.subject.errors %}
+                      <div class="invalid-feedback d-block">{{ error }}</div>
+                    {% endfor %}
+                  </div>
+
+                  <div class="col-12">
+                    <label for="{{ form.message.id_for_label }}" class="form-label">
+                      {{ form.message.label }} *
+                    </label>
+                    {{ form.message }}
+                    {% for error in form.message.errors %}
+                      <div class="invalid-feedback d-block">{{ error }}</div>
+                    {% endfor %}
+                  </div>
+                </div>
+
+                <div class="small text-muted mt-3 mb-4">
+                  <i class="bi bi-info-circle me-1"></i>
+                  Local development mode: valid submissions are validated and logged locally rather
+                  than emailed until SMTP delivery is configured.
+                </div>
+
+                <button type="submit" class="btn btn-primary px-4">
+                  <i class="bi bi-send me-1"></i>Submit Inquiry
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}

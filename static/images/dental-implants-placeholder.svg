@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" width="600" height="380" role="img" aria-label="Dental implant structure educational illustration placeholder">
+  <rect width="600" height="380" rx="16" fill="#EAF4F6"/>
+  <rect x="24" y="24" width="552" height="332" rx="12" fill="#FFFFFF" stroke="#CFE2E6" stroke-width="1.5"/>
+  <!-- Bone & gum cross-section backdrop -->
+  <rect x="110" y="188" width="380" height="30" rx="8" fill="#E3F2F4"/>
+  <rect x="110" y="218" width="380" height="72" rx="8" fill="#F3F7F9" stroke="#D5E3E8" stroke-width="1.5"/>
+  <!-- 1. Crown -->
+  <path d="M300 72c-30 0-50 18-50 48 0 18 8 34 22 40h56c14-6 22-22 22-40 0-30-20-48-50-48z" fill="#FFFFFF" stroke="#0F6B75" stroke-width="3"/>
+  <!-- 2. Abutment -->
+  <path d="M278 160h44l-6 30h-32l-6-30z" fill="#9BD1D7" stroke="#0F6B75" stroke-width="2"/>
+  <!-- 3. Implant Fixture -->
+  <path d="M282 190h36l-5 86c0 6-6 10-13 10s-13-4-13-10l-5-86z" fill="#0F6B75"/>
+  <line x1="283" y1="208" x2="317" y2="208" stroke="#9BD1D7" stroke-width="2"/>
+  <line x1="284" y1="224" x2="316" y2="224" stroke="#9BD1D7" stroke-width="2"/>
+  <line x1="285" y1="240" x2="315" y2="240" stroke="#9BD1D7" stroke-width="2"/>
+  <line x1="286" y1="256" x2="314" y2="256" stroke="#9BD1D7" stroke-width="2"/>
+  <!-- Callout labels -->
+  <line x1="354" y1="112" x2="404" y2="112" stroke="#0F6B75" stroke-width="1.5"/>
+  <text x="412" y="116" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1C4652">1. Restoration / Crown</text>
+
+  <line x1="324" y1="175" x2="404" y2="175" stroke="#0F6B75" stroke-width="1.5"/>
+  <text x="412" y="179" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1C4652">2. Connector Abutment</text>
+
+  <line x1="320" y1="242" x2="404" y2="242" stroke="#0F6B75" stroke-width="1.5"/>
+  <text x="412" y="246" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1C4652">3. Implant Fixture</text>
+
+  <rect x="54" y="310" width="492" height="28" rx="6" fill="#F2F7F9"/>
+  <text x="300" y="328" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#4E6674">
+    EDUCATIONAL DIAGRAM PLACEHOLDER — REPLACE WITH CLINIC-APPROVED IMAGE
+  </text>
+</svg>

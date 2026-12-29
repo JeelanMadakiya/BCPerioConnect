@@ -28,6 +28,15 @@ class AppointmentsModuleTests(TestCase):
         response = self.client.get(url)
         self.assertRedirects(response, f"{reverse('accounts:login')}?next={url}")
 
+    def test_public_appointment_request_page_loads_and_preserves_protection(self):
+        response = self.client.get(reverse("appointments:request"))
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, "appointments/request.html")
+        self.assertTemplateUsed(response, "public/base_public.html")
+        self.assertContains(response, "Request an Appointment")
+        self.assertContains(response, reverse("accounts:register"))
+        self.assertContains(response, reverse("core:contact"))
+
     def test_authenticated_access_and_relational_model(self):
         patient = Patient.objects.create(
             patient_id="BCP-PAT-0201",

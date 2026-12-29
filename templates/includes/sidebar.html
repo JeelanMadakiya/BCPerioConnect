@@ -39,8 +39,16 @@
       {% endfor %}
     </ul>
 
-    <div class="sidebar-section-label">Administration</div>
+    <div class="sidebar-section-label">Public Website &amp; Admin</div>
     <ul class="sidebar-nav">
+      <li class="sidebar-nav-item">
+        <a href="{% url 'core:home' %}" class="sidebar-nav-link">
+          <span class="sidebar-nav-link-main">
+            <i class="bi bi-globe"></i>
+            <span>Public Website</span>
+          </span>
+        </a>
+      </li>
       <li class="sidebar-nav-item">
         <a href="{% url 'admin:index' %}" class="sidebar-nav-link">
           <span class="sidebar-nav-link-main">

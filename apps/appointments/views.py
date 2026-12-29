@@ -4,9 +4,23 @@ from django.shortcuts import render
 from .models import Appointment
 
 
+def request_appointment(request):
+    """
+    Public appointment request integration foundation.
+
+    Connects public Request an Appointment actions to the existing appointments
+    and accounts modules without bypassing authentication or claiming an
+    appointment has been booked online.
+    """
+    context = {
+        "page_title": "Request an Appointment",
+    }
+    return render(request, "appointments/request.html", context)
+
+
 @login_required
 def index(request):
-    """Initial Appointments module landing page."""
+    """Protected Appointments management landing page."""
     appointments = Appointment.objects.select_related(
         "patient", "staff_member", "treatment"
     )[:10]

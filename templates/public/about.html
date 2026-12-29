@@ -1,0 +1,120 @@
+{% extends "public/base_public.html" %}
+{% load static %}
+
+{% block title %}About the Clinic | {{ CLINIC_PROFILE.name }}{% endblock %}
+
+{% block content %}
+  <section class="public-page-header">
+    <div class="container">
+      <span class="public-eyebrow">
+        <i class="bi bi-hospital"></i> About {{ CLINIC_PROFILE.name }}
+      </span>
+      <h1 class="public-hero-title mb-2">About the Clinic</h1>
+      <p class="public-hero-lead mb-0">
+        Dedicated periodontal and dental implant care built around clear communication, thoughtful
+        assessment, and ongoing patient support.
+      </p>
+    </div>
+  </section>
+
+  <!-- Clinic Overview & Approved Image Placeholder -->
+  <section class="public-section">
+    <div class="container">
+      <div class="row align-items-center g-4 g-lg-5">
+        <div class="col-12 col-lg-6">
+          <h2 class="public-section-title">Clinic Overview</h2>
+          <p class="text-muted mb-3">{{ about_content.overview }}</p>
+
+          <div class="clinic-card mt-4">
+            <div class="clinic-card-body">
+              <h3 class="h6 fw-bold text-primary text-uppercase mb-2">Our Mission</h3>
+              <p class="mb-0 text-dark">{{ about_content.mission }}</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-lg-6">
+          <div class="public-media-frame">
+            <img
+              src="{% static APPROVED_IMAGES.about_clinic.static_path %}"
+              alt="{{ APPROVED_IMAGES.about_clinic.alt }}"
+            >
+            <div class="public-media-caption">
+              <i class="bi bi-image me-1"></i>{{ APPROVED_IMAGES.about_clinic.caption }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Approach to Patient Care -->
+  <section class="public-section public-section-alt">
+    <div class="container">
+      <div class="mb-4">
+        <span class="text-uppercase small fw-semibold text-primary">Patient-First Philosophy</span>
+        <h2 class="public-section-title mt-1">Our Approach to Patient Care</h2>
+      </div>
+      <div class="row g-4">
+        {% for pillar in about_content.approach %}
+          <div class="col-12 col-md-4">
+            <div class="service-feature-card">
+              <div>
+                <span class="step-badge mb-3">0{{ forloop.counter }}</span>
+                <h3 class="h5 fw-bold mb-2">{{ pillar.title }}</h3>
+                <p class="text-muted small mb-0">{{ pillar.text }}</p>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Clinic-Supplied Information Placeholders (Honest, Unfabricated) -->
+  <section class="public-section">
+    <div class="container">
+      <div class="mb-4">
+        <span class="text-uppercase small fw-semibold text-primary">Clinic-Supplied Details</span>
+        <h2 class="public-section-title mt-1">Facilities, Team &amp; Clinic Background</h2>
+        <p class="public-section-subtitle">
+          To preserve clinical accuracy, official clinic history, practitioner qualifications, and
+          equipment listings will be populated directly from clinic-verified records.
+        </p>
+      </div>
+
+      <div class="row g-3 mb-4">
+        {% for item in about_content.supplied_placeholders %}
+          <div class="col-12 col-md-4">
+            <div class="placeholder-notice h-100">
+              <div class="fw-bold text-dark mb-1">
+                <i class="bi bi-file-earmark-text me-1 text-primary"></i>{{ item.label }}
+              </div>
+              <div>{{ item.note }}</div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+      <div class="cta-banner">
+        <div class="row align-items-center g-3">
+          <div class="col-12 col-lg-8">
+            <h2 class="h4 fw-bold mb-2">Explore Our Clinical Services or Request a Visit</h2>
+            <p class="mb-0">
+              Review periodontal care, dental implant education, or patient preparation guidance.
+            </p>
+          </div>
+          <div class="col-12 col-lg-4">
+            <div class="cta-banner-actions d-flex flex-wrap justify-content-lg-end gap-2">
+              <a href="{% url 'core:periodontal_services' %}" class="btn btn-outline-light">
+                Periodontal Services
+              </a>
+              <a href="{% url 'appointments:request' %}" class="btn btn-primary">
+                Request an Appointment
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}

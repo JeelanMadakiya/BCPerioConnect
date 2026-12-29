@@ -1,0 +1,107 @@
+{% extends "public/base_public.html" %}
+
+{% block title %}Request an Appointment | {{ CLINIC_PROFILE.name }}{% endblock %}
+
+{% block content %}
+  <section class="public-page-header">
+    <div class="container">
+      <span class="public-eyebrow">
+        <i class="bi bi-calendar2-check"></i> Appointment Guidance
+      </span>
+      <h1 class="public-hero-title mb-2">Request an Appointment</h1>
+      <p class="public-hero-lead mb-0">
+        Connect with {{ CLINIC_PROFILE.name }} to register your account, access the clinic
+        appointments portal, or submit a general scheduling inquiry.
+      </p>
+    </div>
+  </section>
+
+  <section class="public-section">
+    <div class="container">
+      <div class="alert alert-info d-flex align-items-start gap-2 mb-4" role="note">
+        <i class="bi bi-info-circle-fill mt-1"></i>
+        <div>
+          <strong>Appointment Confirmation Notice:</strong> Visiting this page or sending a
+          general inquiry does <strong>not</strong> automatically confirm or book an appointment
+          slot. Online self-scheduling will be expanded in upcoming development phases, and all
+          clinic appointments are confirmed directly by clinic staff.
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-12 col-md-4">
+          <div class="service-feature-card">
+            <div>
+              <span class="module-icon-box mb-3"><i class="bi bi-person-plus"></i></span>
+              <h2 class="h5 fw-bold mb-2">1. New Patient Registration</h2>
+              <p class="text-muted small mb-4">
+                Create a {{ CLINIC_PROFILE.name }} account first if you are visiting for the
+                first time or setting up portal access.
+              </p>
+            </div>
+            <a href="{% url 'accounts:register' %}" class="btn btn-primary w-100">
+              Go to Patient Registration
+            </a>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <div class="service-feature-card">
+            <div>
+              <span class="module-icon-box mb-3"><i class="bi bi-shield-lock"></i></span>
+              <h2 class="h5 fw-bold mb-2">2. Appointments Portal</h2>
+              <p class="text-muted small mb-4">
+                Registered clinic users and staff can sign in to access the protected
+                Appointments management module.
+              </p>
+            </div>
+            {% if user.is_authenticated %}
+              <a href="{% url 'appointments:index' %}" class="btn btn-outline-primary w-100">
+                Open Appointments Portal
+              </a>
+            {% else %}
+              <a href="{% url 'accounts:login' %}?next={% url 'appointments:index' %}" class="btn btn-outline-primary w-100">
+                Sign In to Appointments Portal
+              </a>
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <div class="service-feature-card">
+            <div>
+              <span class="module-icon-box mb-3"><i class="bi bi-chat-left-text"></i></span>
+              <h2 class="h5 fw-bold mb-2">3. General Scheduling Inquiry</h2>
+              <p class="text-muted small mb-4">
+                Have a question before visiting? Send a non-medical scheduling inquiry through
+                our validated Contact form.
+              </p>
+            </div>
+            <a href="{% url 'core:contact' %}?subject=Appointment+Request" class="btn btn-outline-primary w-100">
+              Open Contact Inquiry Form
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="clinic-card mt-4">
+        <div class="clinic-card-body">
+          <div class="row g-3 align-items-center">
+            <div class="col-12 col-lg-8">
+              <h3 class="h6 fw-bold mb-1">Before Your Consultation</h3>
+              <p class="small text-muted mb-0">
+                Review our Patient Information guide to see what to bring to your appointment
+                and read general answers to common visitor questions.
+              </p>
+            </div>
+            <div class="col-12 col-lg-4 text-lg-end">
+              <a href="{% url 'core:patient_information' %}" class="btn btn-outline-secondary btn-sm">
+                View Patient Information <i class="bi bi-arrow-right ms-1"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}

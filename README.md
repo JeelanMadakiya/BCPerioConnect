@@ -1,19 +1,20 @@
-# BCPerioConnect — Clinic Management System
+# BCPerioConnect — Dental Clinic Management System
 
 ## 1. Project Overview
 
-**BCPerioConnect** is a modular web-based Clinic Management System built with Python and Django using the Model-View-Template (MVT) architecture. Designed for periodontal and specialty dental clinics, this Week 1 initialization establishes the core Django project architecture, authentication and access control foundation, SQLite database integration, Django Admin portal, responsive healthcare dashboard interface, and seven modular clinic applications.
+**BCPerioConnect** is a modular web-based Dental Clinic Management System built with Python and Django using the Model-View-Template (MVT) architecture.
+
+- **Week 1 Foundation:** Established the 7-app Django architecture, SQLite ORM models, Django Admin branding and model registrations, session authentication, route protection, and internal clinic management dashboard.
+- **Week 2 Public Website & Dental Treatment Information:** Added a complete, responsive public-facing dental clinic website (7 public pages + Appointment Request integration foundation), centralized clinic content configuration, validated Django Contact inquiry form with safe local development logging, reusable navigation/footer components, and approved image placeholders.
 
 ---
 
 ## 2. Project Objectives
 
-- Establish a clean, maintainable, modular Django project structure suitable for incremental expansion.
-- Configure seven dedicated Django applications: **Core**, **Accounts**, **Treatments**, **Appointments**, **Patients**, **Referrals**, and **Staff**.
-- Implement secure session-based authentication (sign in, sign out, registration foundation, profile management, and route protection).
-- Configure foundational Django ORM models, forms, views, URLs, and Django Admin registrations for every clinic module.
-- Provide a modern, responsive, clinical UI built with Bootstrap 5, custom CSS, and reusable Django templates.
-- Verify application quality through automated Django tests, live HTTP checks, and multi-viewport responsive testing.
+- Maintain a clean, modular Django MVT architecture with seven dedicated applications (**Core**, **Accounts**, **Treatments**, **Appointments**, **Patients**, **Referrals**, **Staff**).
+- Provide an accessible, responsive public website introducing the clinic, periodontal services, dental implants, treatment categories, patient guidance, and contact inquiries without requiring visitor login.
+- Keep all internal clinic management pages (`/dashboard/`, `/patients/`, `/appointments/`, `/treatments/`, `/referrals/`, `/staff/`, `/accounts/`, `/admin/`) protected by Django authentication and permissions.
+- Keep clinic details (address, phone, email, hours, treatment text, and approved image paths) centrally configurable without hardcoding across templates.
 
 ---
 
@@ -22,8 +23,8 @@
 - **Backend:** Python 3.15+, Django 6.1.4
 - **Architecture:** Django MVT (Model-View-Template)
 - **ORM & Database:** Django ORM with SQLite (`db.sqlite3`)
-- **Frontend:** HTML5, CSS3, JavaScript (ES6), Bootstrap 5.3, Bootstrap Icons
-- **Environment Management:** `python-dotenv` (`.env.example` template)
+- **Frontend:** HTML5, CSS3 (`style.css`, `responsive.css`), JavaScript (ES6), Bootstrap 5.3, Bootstrap Icons
+- **Environment Management:** `python-dotenv` (`.env.example`)
 - **Timezone & Localization:** `Asia/Kolkata` (`en-in`), `tzdata`
 
 ---
@@ -37,201 +38,142 @@ BCPerioConnect/
 ├── README.md
 ├── .gitignore
 ├── .env.example
-├── db.sqlite3                  # Created locally after running migrations (excluded from Git)
-├── .venv/                      # Local virtual environment (excluded from Git)
+├── db.sqlite3
+├── .venv/
 │
 ├── config/
 │   ├── __init__.py
-│   ├── settings.py             # Modular Django configuration & environment support
-│   ├── urls.py                 # Root URL router using include() + custom error handlers
+│   ├── settings.py
+│   ├── urls.py
 │   ├── asgi.py
 │   └── wsgi.py
 │
 ├── apps/
 │   ├── __init__.py
-│   ├── core/                   # Main dashboard, shared base model, context processor, error views
-│   ├── accounts/               # Authentication, registration, UserProfile model, access control
-│   ├── treatments/             # Treatments foundation (Treatment model, form, admin, view)
-│   ├── appointments/           # Appointments foundation (Appointment model, form, admin, view)
-│   ├── patients/               # Patients foundation (Patient model, form, admin, view)
-│   ├── referrals/              # Referrals foundation (Referral model, form, admin, view)
-│   └── staff/                  # Staff foundation (StaffMember model, form, admin, view)
+│   ├── core/               # Public website views/forms/config, protected dashboard, error handlers
+│   ├── accounts/           # Auth (login/logout/register/profile), UserProfile model, access control
+│   ├── treatments/         # Treatment catalog model, form, admin, protected portal view
+│   ├── appointments/       # Appointment model, form, admin, protected portal + public request guide
+│   ├── patients/           # Patient record model, form, admin, protected portal view
+│   ├── referrals/          # Referral model, form, admin, protected portal view
+│   └── staff/              # StaffMember model, form, admin, protected portal view
 │
 ├── templates/
-│   ├── base.html               # Master clinical dashboard layout
-│   ├── includes/               # Reusable sidebar, header, and message alerts
-│   ├── core/
-│   │   └── dashboard.html
-│   ├── accounts/               # login.html, register.html, profile.html
-│   ├── treatments/
-│   │   └── index.html
-│   ├── appointments/
-│   │   └── index.html
-│   ├── patients/
-│   │   └── index.html
-│   ├── referrals/
-│   │   └── index.html
-│   ├── staff/
-│   │   └── index.html
-│   └── errors/                 # Custom 400, 403, 404, 500 error templates
+│   ├── base.html           # Shared master HTML & authenticated portal layout
+│   ├── components/         # Public navbar, footer, and message alerts
+│   ├── includes/           # Portal sidebar, header, and message alerts
+│   ├── public/             # base_public.html + 7 public clinic pages
+│   ├── core/               # Protected clinic dashboard
+│   ├── accounts/           # login.html, register.html, profile.html
+│   ├── appointments/       # index.html (protected) + request.html (public integration)
+│   ├── treatments/         # index.html (protected)
+│   ├── patients/           # index.html (protected)
+│   ├── referrals/          # index.html (protected)
+│   ├── staff/              # index.html (protected)
+│   └── errors/             # Custom 400, 403, 404, 500 templates
 │
 ├── static/
 │   ├── css/
-│   │   └── style.css           # Clinical UI theme & responsive drawer rules
+│   │   ├── style.css
+│   │   └── responsive.css
 │   ├── js/
-│   │   └── main.js             # Mobile/tablet sidebar toggle behavior
+│   │   └── main.js
 │   └── images/
-│       └── logo.svg            # BCPerioConnect emblem
+│       ├── logo.svg
+│       ├── clinic-hero-placeholder.svg
+│       ├── clinic-about-placeholder.svg
+│       ├── periodontal-care-placeholder.svg
+│       └── dental-implants-placeholder.svg
 │
-└── media/                      # User-uploaded media directory (dev serving enabled)
+└── media/                  # Approved clinic uploads / media files (development serving enabled)
 ```
 
 ---
 
-## 5. Prerequisites
+## 5. Configuring Clinic Details & Approved Images
 
-- Python 3.12 or higher installed on your machine
-- `pip` package manager
-- PowerShell, Command Prompt, or bash terminal
+All configurable clinic details are centralized in `apps/core/clinic_config.py` and can also be overridden via `.env` (see `.env.example`):
+
+- `CLINIC_NAME`, `CLINIC_TAGLINE`
+- `CLINIC_ADDRESS`, `CLINIC_PHONE`, `CLINIC_EMAIL`
+- `CLINIC_HOURS_WEEKDAY`, `CLINIC_HOURS_SATURDAY`, `CLINIC_HOURS_SUNDAY`
+
+### Adding Approved Clinic Photography
+
+No unverified stock photographs are bundled. Clearly marked vector placeholders reside in `static/images/`. To supply approved clinic images:
+
+1. Place approved image files in `static/images/` (or upload/store in `media/`).
+2. Update the corresponding paths and captions in `APPROVED_IMAGES` inside `apps/core/clinic_config.py`.
+
+### Local Contact Form Handling
+
+Outbound SMTP email delivery is not configured for local development. Valid submissions to `/contact/` are validated with Django forms and CSRF protection, logged cleanly to the local server logger, and acknowledged honestly without falsely claiming that an external email was dispatched.
 
 ---
 
-## 6. Installation Instructions
-
-Navigate to the project directory:
+## 6. Setup & Installation
 
 ```powershell
 cd e:\BrainyBeam_Project\BCPerioConnect
-```
-
-Optionally create a local `.env` file from `.env.example` to customize environment settings:
-
-```powershell
-Copy-Item .env.example .env
-```
-
-> Never commit your `.env` file or real secret keys to version control.
-
----
-
-## 7. Virtual Environment Setup
-
-Create and activate a local Python virtual environment:
-
-**Windows (PowerShell):**
-
-```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-```
-
-**Windows (Command Prompt):**
-
-```cmd
-python -m venv .venv
-.venv\Scripts\activate.bat
-```
-
-**macOS / Linux:**
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-```
-
----
-
-## 8. Dependency Installation
-
-With the virtual environment activated, install the required packages:
-
-```powershell
 pip install -r requirements.txt
-```
-
----
-
-## 9. Database Migration Commands
-
-Apply all database migrations to initialize `db.sqlite3`:
-
-```powershell
-python manage.py makemigrations
 python manage.py migrate
-```
-
-Verify Django system configuration:
-
-```powershell
-python manage.py check
-```
-
----
-
-## 10. Superuser Creation
-
-Create an administrator account to access `/admin/` and manage clinic records:
-
-```powershell
 python manage.py createsuperuser
 ```
 
-Follow the prompts to enter a username, email address, and secure password. A linked `UserProfile` with the `Clinic Administrator` role is automatically created via Django signals.
-
 ---
 
-## 11. Development Server Startup
-
-Start the local Django development server:
+## 7. Running Locally
 
 ```powershell
 python manage.py runserver
 ```
 
-Then open your browser and visit:
-
-- Application Dashboard: `http://127.0.0.1:8000/`
-- Django Administration Panel: `http://127.0.0.1:8000/admin/`
-
----
-
-## 12. Available URLs
-
-| URL Path | Module | Access Level | Description |
-| :--- | :--- | :--- | :--- |
-| `/` | Core | Public / Enhanced when signed in | Main clinic dashboard, module cards, quick access, system info |
-| `/accounts/` | Accounts | Authenticated (`@login_required`) | Account overview and profile management |
-| `/accounts/profile/` | Accounts | Authenticated (`@login_required`) | User & clinic profile details update form |
-| `/accounts/login/` | Accounts | Public | Clinic user sign-in page |
-| `/accounts/logout/` | Accounts | Authenticated (`POST` only) | Secure session sign-out |
-| `/accounts/register/` | Accounts | Public | New clinic account registration foundation |
-| `/treatments/` | Treatments | Authenticated (`@login_required`) | Treatments catalog foundation landing page |
-| `/appointments/` | Appointments | Authenticated (`@login_required`) | Appointments scheduling foundation landing page |
-| `/patients/` | Patients | Authenticated (`@login_required`) | Patient records foundation landing page |
-| `/referrals/` | Referrals | Authenticated (`@login_required`) | Patient referrals foundation landing page |
-| `/staff/` | Staff | Authenticated (`@login_required`) | Clinic staff directory foundation landing page |
-| `/admin/` | Admin | Staff / Superuser | Django Administration panel with registered clinic models |
+- **Public Clinic Website:** `http://127.0.0.1:8000/`
+- **Clinic Portal Dashboard (Login Required):** `http://127.0.0.1:8000/dashboard/`
+- **Django Admin Panel (Staff/Superuser):** `http://127.0.0.1:8000/admin/`
 
 ---
 
-## 13. Testing Instructions
+## 8. Available URLs
 
-Run the full automated Django test suite across all seven applications:
+### Public Clinic Website (No Login Required)
+
+| URL Path | View Name | Description |
+| :--- | :--- | :--- |
+| `/` | `core:home` | Public clinic homepage |
+| `/about/` | `core:about` | About the Clinic |
+| `/periodontal-services/` | `core:periodontal_services` | Periodontal Services overview & clinic catalog |
+| `/dental-implants/` | `core:dental_implants` | Dental Implants patient education |
+| `/treatment-information/` | `core:treatment_information` | Treatment categories & visit preparation |
+| `/contact/` | `core:contact` | Clinic contact details, hours & validated inquiry form |
+| `/patient-information/` | `core:patient_information` | New patient guide, preparation & FAQs |
+| `/appointments/request/` | `appointments:request` | Public appointment request guidance & portal links |
+| `/accounts/register/` | `accounts:register` | Patient & clinic account registration |
+| `/accounts/login/` | `accounts:login` | Clinic sign-in page |
+
+### Protected Clinic Management Portal (`@login_required` / Staff Admin)
+
+| URL Path | View Name | Access Level |
+| :--- | :--- | :--- |
+| `/dashboard/` | `core:dashboard` | Authenticated users |
+| `/accounts/` & `/accounts/profile/` | `accounts:profile` | Authenticated users |
+| `/accounts/logout/` | `accounts:logout` | Authenticated users (`POST` only) |
+| `/patients/` | `patients:index` | Authenticated users |
+| `/appointments/` | `appointments:index` | Authenticated users |
+| `/treatments/` | `treatments:index` | Authenticated users |
+| `/referrals/` | `referrals:index` | Authenticated users |
+| `/staff/` | `staff:index` | Authenticated users |
+| `/admin/` | `admin:index` | Staff / Superusers |
+
+---
+
+## 9. Verification & Testing Commands
 
 ```powershell
+python manage.py check
+python manage.py makemigrations --check --dry-run
+python manage.py migrate --check
 python manage.py test --verbosity=2
 ```
-
-Run tests for an individual module (example):
-
-```powershell
-python manage.py test apps.accounts --verbosity=2
-```
-
-The test suite verifies:
-- Project settings, SQLite database configuration, localization (`Asia/Kolkata`, `en-in`), and installed apps.
-- Dashboard rendering and navigation across all seven modules.
-- Authentication flows (valid login, invalid credentials, POST-only logout, registration validation, profile updates).
-- CSRF protection enforcement and form validation error handling.
-- Route protection for anonymous users and Django Admin access control for non-staff users.
-- Foundational ORM models, relational integrity, forms, and Django Admin registrations across all applications.

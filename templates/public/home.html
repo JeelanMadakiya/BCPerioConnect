@@ -1,0 +1,335 @@
+{% extends "public/base_public.html" %}
+{% load static %}
+
+{% block title %}{{ CLINIC_PROFILE.name }} | Periodontal Care &amp; Dental Implants{% endblock %}
+
+{% block content %}
+  <!-- 1 & 2. Hero Section with Clinic Introduction and Visual -->
+  <section class="public-hero">
+    <div class="container">
+      <div class="row align-items-center g-4 g-lg-5">
+        <div class="col-12 col-lg-6">
+          <span class="public-eyebrow">
+            <i class="bi bi-heart-pulse"></i> {{ CLINIC_PROFILE.tagline }}
+          </span>
+          <h1 class="public-hero-title">
+            Focused Periodontal Care &amp; Dental Implant Guidance
+          </h1>
+          <p class="public-hero-lead">
+            {{ CLINIC_PROFILE.short_intro }} Explore clear treatment guides, prepare for your
+            consultation, or register your clinic account online.
+          </p>
+          <div class="public-hero-actions d-flex flex-wrap gap-2">
+            <a href="{% url 'appointments:request' %}" class="btn btn-primary px-4 py-2">
+              <i class="bi bi-calendar2-plus me-1"></i>Request an Appointment
+            </a>
+            <a href="{% url 'accounts:register' %}" class="btn btn-outline-primary px-4 py-2">
+              <i class="bi bi-person-plus me-1"></i>Patient Registration
+            </a>
+            <a href="{% url 'core:treatment_information' %}" class="btn btn-outline-secondary px-4 py-2">
+              Treatment Guide
+            </a>
+          </div>
+        </div>
+        <div class="col-12 col-lg-6">
+          <div class="public-media-frame">
+            <img
+              src="{% static APPROVED_IMAGES.hero_clinic.static_path %}"
+              alt="{{ APPROVED_IMAGES.hero_clinic.alt }}"
+            >
+            <div class="public-media-caption">
+              <i class="bi bi-image me-1"></i>{{ APPROVED_IMAGES.hero_clinic.caption }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Short Introduction About the Clinic -->
+  <section class="public-section">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-12 col-lg-7">
+          <span class="text-uppercase small fw-semibold text-primary">About {{ CLINIC_PROFILE.name }}</span>
+          <h2 class="public-section-title mt-1">Structured, Patient-Centered Dental Specialty Care</h2>
+          <p class="text-muted mb-3">
+            {{ CLINIC_PROFILE.name }} brings together periodontal care information, dental implant
+            education, and organized clinical coordination so patients and referring dentists know
+            what to expect at every step.
+          </p>
+          <p class="text-muted mb-4">
+            Before any procedure is scheduled, clinical findings, options, and maintenance needs are
+            reviewed in person during a comprehensive consultation.
+          </p>
+          <a href="{% url 'core:about' %}" class="btn btn-outline-primary">
+            Learn More About the Clinic <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+        </div>
+        <div class="col-12 col-lg-5">
+          <div class="clinic-card">
+            <div class="clinic-card-header">
+              <h3 class="clinic-card-title">Quick Clinic Navigation</h3>
+            </div>
+            <div class="clinic-card-body">
+              <div class="d-flex flex-column gap-2">
+                <a href="{% url 'core:periodontal_services' %}" class="quick-link-item">
+                  <span><i class="bi bi-clipboard2-pulse me-2"></i>Periodontal Services</span>
+                  <i class="bi bi-chevron-right small"></i>
+                </a>
+                <a href="{% url 'core:dental_implants' %}" class="quick-link-item">
+                  <span><i class="bi bi-layers me-2"></i>Dental Implants Overview</span>
+                  <i class="bi bi-chevron-right small"></i>
+                </a>
+                <a href="{% url 'core:patient_information' %}" class="quick-link-item">
+                  <span><i class="bi bi-journal-medical me-2"></i>New Patient Information</span>
+                  <i class="bi bi-chevron-right small"></i>
+                </a>
+                <a href="{% url 'core:contact' %}" class="quick-link-item">
+                  <span><i class="bi bi-envelope me-2"></i>Contact &amp; Clinic Hours</span>
+                  <i class="bi bi-chevron-right small"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Overview of Periodontal Services -->
+  <section class="public-section public-section-alt">
+    <div class="container">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+        <div>
+          <span class="text-uppercase small fw-semibold text-primary">Periodontal Care</span>
+          <h2 class="public-section-title mt-1">Periodontal Services Overview</h2>
+          <p class="public-section-subtitle">
+            Dedicated diagnostic, non-surgical, surgical, and maintenance pathways supporting healthy
+            gums and supporting oral structures.
+          </p>
+        </div>
+        <a href="{% url 'core:periodontal_services' %}" class="btn btn-outline-primary text-nowrap">
+          View All Periodontal Services <i class="bi bi-arrow-right ms-1"></i>
+        </a>
+      </div>
+
+      <div class="row g-4">
+        {% for service in featured_services %}
+          <div class="col-12 col-md-4">
+            <div class="service-feature-card">
+              <div>
+                <span class="status-badge status-badge-protected mb-3">{{ service.code_label }}</span>
+                <h3 class="h5 fw-bold mb-2">{{ service.title }}</h3>
+                <p class="text-muted small mb-3">{{ service.summary }}</p>
+              </div>
+              <a href="{% url 'core:periodontal_services' %}" class="small fw-semibold">
+                Explore service details <i class="bi bi-arrow-right ms-1"></i>
+              </a>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Dental Implant Information -->
+  <section class="public-section">
+    <div class="container">
+      <div class="row align-items-center g-4 g-lg-5">
+        <div class="col-12 col-lg-5">
+          <div class="public-media-frame">
+            <img
+              src="{% static APPROVED_IMAGES.dental_implants.static_path %}"
+              alt="{{ APPROVED_IMAGES.dental_implants.alt }}"
+            >
+            <div class="public-media-caption">
+              <i class="bi bi-info-circle me-1"></i>{{ APPROVED_IMAGES.dental_implants.caption }}
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-lg-7">
+          <span class="text-uppercase small fw-semibold text-primary">Tooth Replacement Education</span>
+          <h2 class="public-section-title mt-1">Understanding Dental Implants</h2>
+          <p class="text-muted mb-3">
+            Dental implants provide a stable foundation for replacement teeth designed to look and
+            function naturally. Suitability and timelines depend on an individual clinical assessment.
+          </p>
+          <ul class="info-list mb-4">
+            {% for benefit in implant_highlights %}
+              <li>
+                <i class="bi bi-check-circle-fill"></i>
+                <span class="text-muted">{{ benefit }}</span>
+              </li>
+            {% endfor %}
+          </ul>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="{% url 'core:dental_implants' %}" class="btn btn-primary">
+              Read Dental Implant Guide
+            </a>
+            <a href="{% url 'appointments:request' %}" class="btn btn-outline-primary">
+              Request Consultation
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Featured Treatment Information -->
+  <section class="public-section public-section-alt">
+    <div class="container">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+        <div>
+          <span class="text-uppercase small fw-semibold text-primary">Patient Education</span>
+          <h2 class="public-section-title mt-1">Featured Treatment Information</h2>
+          <p class="public-section-subtitle">
+            Browse organized treatment categories and general preparation guidance before your visit.
+          </p>
+        </div>
+        <a href="{% url 'core:treatment_information' %}" class="btn btn-outline-primary text-nowrap">
+          Full Treatment Information <i class="bi bi-arrow-right ms-1"></i>
+        </a>
+      </div>
+
+      <div class="row g-3">
+        {% for category in treatment_categories %}
+          <div class="col-12 col-md-6">
+            <div class="clinic-card h-100">
+              <div class="clinic-card-body">
+                <h3 class="h6 fw-bold mb-2">{{ category.title }}</h3>
+                <p class="small text-muted mb-3">{{ category.overview }}</p>
+                <a href="{% url 'core:treatment_information' %}#cat-{{ category.category_key }}" class="small fw-semibold">
+                  View guidance <i class="bi bi-arrow-right ms-1"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Why Choose Our Clinic -->
+  <section class="public-section">
+    <div class="container">
+      <div class="mb-4">
+        <span class="text-uppercase small fw-semibold text-primary">Our Care Standards</span>
+        <h2 class="public-section-title mt-1">Why Choose {{ CLINIC_PROFILE.name }}</h2>
+        <p class="public-section-subtitle">
+          A calm, well-structured clinical approach focused on clarity, communication, and continuity.
+        </p>
+      </div>
+
+      <div class="row g-4">
+        {% for item in why_choose_items %}
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="service-feature-card">
+              <div>
+                <span class="module-icon-box mb-3"><i class="bi {{ item.icon }}"></i></span>
+                <h3 class="h6 fw-bold mb-2">{{ item.title }}</h3>
+                <p class="small text-muted mb-0">{{ item.description }}</p>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Patient Information Section -->
+  <section class="public-section public-section-alt">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-12 col-lg-7">
+          <span class="text-uppercase small fw-semibold text-primary">For New &amp; Returning Patients</span>
+          <h2 class="public-section-title mt-1">Preparing for Your Clinic Visit</h2>
+          <p class="text-muted mb-3">
+            Review what to bring to your consultation, how referrals work, and answers to common
+            patient questions.
+          </p>
+          <ul class="info-list mb-4">
+            {% for tip in patient_highlights %}
+              <li>
+                <i class="bi bi-check2-circle"></i>
+                <span class="text-muted">{{ tip }}</span>
+              </li>
+            {% endfor %}
+          </ul>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="{% url 'core:patient_information' %}" class="btn btn-primary">
+              Patient Information Guide
+            </a>
+            <a href="{% url 'accounts:register' %}" class="btn btn-outline-primary">
+              Patient Registration
+            </a>
+          </div>
+        </div>
+
+        <!-- 10. Contact Information Preview -->
+        <div class="col-12 col-lg-5">
+          <div class="clinic-card">
+            <div class="clinic-card-header">
+              <h3 class="clinic-card-title">
+                <i class="bi bi-geo-alt me-2 text-primary"></i>Contact &amp; Clinic Hours
+              </h3>
+              <a href="{% url 'core:contact' %}" class="small fw-semibold">Contact Page</a>
+            </div>
+            <div class="clinic-card-body">
+              <div class="sysinfo-list mb-3">
+                <div class="sysinfo-row">
+                  <span class="sysinfo-key">Address</span>
+                  <span class="sysinfo-val small">{{ CLINIC_PROFILE.address }}</span>
+                </div>
+                <div class="sysinfo-row">
+                  <span class="sysinfo-key">Phone</span>
+                  <span class="sysinfo-val small">{{ CLINIC_PROFILE.phone }}</span>
+                </div>
+                <div class="sysinfo-row">
+                  <span class="sysinfo-key">Email</span>
+                  <span class="sysinfo-val small">{{ CLINIC_PROFILE.email }}</span>
+                </div>
+              </div>
+              <div class="small text-muted mb-3">
+                <div class="fw-semibold text-dark mb-1">Opening Hours</div>
+                {% for slot in CLINIC_PROFILE.opening_hours %}
+                  <div>{{ slot.hours }}</div>
+                {% endfor %}
+              </div>
+              <a href="{% url 'core:contact' %}" class="btn btn-outline-primary btn-sm w-100">
+                Send a General Inquiry
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Appointment Request Call-to-Action -->
+  <section class="public-section">
+    <div class="container">
+      <div class="cta-banner">
+        <div class="row align-items-center g-3">
+          <div class="col-12 col-lg-8">
+            <h2 class="h3 fw-bold mb-2">Ready to Plan Your Periodontal or Implant Consultation?</h2>
+            <p class="mb-0">
+              Start with patient registration, explore appointment request guidance, or reach out
+              with general clinic questions.
+            </p>
+          </div>
+          <div class="col-12 col-lg-4">
+            <div class="cta-banner-actions d-flex flex-wrap justify-content-lg-end gap-2">
+              <a href="{% url 'appointments:request' %}" class="btn btn-primary px-4">
+                Request an Appointment
+              </a>
+              <a href="{% url 'core:contact' %}" class="btn btn-outline-light px-4">
+                Contact Clinic
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}

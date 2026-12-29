@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block layout %}
+<div class="public-shell">
+  {% include "components/navbar.html" %}
+
+  <main class="public-main" id="mainContent">
+    {% include "components/messages.html" %}
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include "components/footer.html" %}
+</div>
+{% endblock %}

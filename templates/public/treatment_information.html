@@ -1,0 +1,132 @@
+{% extends "public/base_public.html" %}
+
+{% block title %}Treatment Information | {{ CLINIC_PROFILE.name }}{% endblock %}
+
+{% block content %}
+  <section class="public-page-header">
+    <div class="container">
+      <span class="public-eyebrow">
+        <i class="bi bi-file-medical"></i> Patient Treatment Guide
+      </span>
+      <h1 class="public-hero-title mb-2">Treatment Information</h1>
+      <p class="public-hero-lead mb-0">
+        Structured overview of treatment categories, general preparation guidance, and links to
+        specialized periodontal and implant care pages.
+      </p>
+    </div>
+  </section>
+
+  <!-- Quick Topic Links -->
+  <section class="py-3 bg-white border-bottom">
+    <div class="container">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <div class="d-flex flex-wrap gap-2">
+          <a href="{% url 'core:periodontal_services' %}" class="btn btn-sm btn-outline-primary">
+            <i class="bi bi-clipboard2-pulse me-1"></i>Periodontal Services
+          </a>
+          <a href="{% url 'core:dental_implants' %}" class="btn btn-sm btn-outline-primary">
+            <i class="bi bi-layers me-1"></i>Dental Implants
+          </a>
+          <a href="{% url 'core:patient_information' %}" class="btn btn-sm btn-outline-secondary">
+            <i class="bi bi-journal-medical me-1"></i>Patient Information
+          </a>
+        </div>
+        <a href="{% url 'appointments:request' %}" class="btn btn-sm btn-primary">
+          <i class="bi bi-calendar2-plus me-1"></i>Request an Appointment
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories & Guidance -->
+  <section class="public-section">
+    <div class="container">
+      <div class="placeholder-notice mb-4">
+        <i class="bi bi-info-circle-fill text-primary me-1"></i>
+        <strong>Patient Guidance Notice:</strong> The information below outlines general treatment
+        categories and visit preparation tips. Clinic-specific clinical protocols, consent forms,
+        and post-treatment instructions are supplied directly by your clinician.
+      </div>
+
+      <div class="d-flex flex-column gap-4">
+        {% for category in categories %}
+          <article id="cat-{{ category.category_key }}" class="clinic-card">
+            <div class="clinic-card-header">
+              <h2 class="clinic-card-title fs-5">{{ category.title }}</h2>
+              <span class="status-badge status-badge-protected">Category Guide</span>
+            </div>
+            <div class="clinic-card-body">
+              <div class="row g-4">
+                <div class="col-12 col-lg-7">
+                  <h3 class="h6 fw-bold text-primary mb-2">Overview</h3>
+                  <p class="text-muted mb-3">{{ category.overview }}</p>
+
+                  {% if category.clinic_treatments %}
+                    <h4 class="h6 fw-bold text-dark mb-2">Clinic-Listed Treatments</h4>
+                    <div class="table-responsive">
+                      <table class="table table-sm table-bordered mb-0">
+                        <thead>
+                          <tr>
+                            <th>Code</th>
+                            <th>Treatment</th>
+                            <th>Typical Chair Time</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {% for item in category.clinic_treatments %}
+                            <tr>
+                              <td><code>{{ item.code }}</code></td>
+                              <td>
+                                <div class="fw-medium">{{ item.name }}</div>
+                                {% if item.description %}
+                                  <div class="small text-muted">{{ item.description }}</div>
+                                {% endif %}
+                              </td>
+                              <td>{{ item.default_duration_minutes }} min</td>
+                            </tr>
+                          {% endfor %}
+                        </tbody>
+                      </table>
+                    </div>
+                  {% endif %}
+                </div>
+                <div class="col-12 col-lg-5">
+                  <div class="p-3 rounded-3 h-100" style="background-color: #f6fafb; border: 1px solid #dfe9ed;">
+                    <h3 class="h6 fw-bold mb-2">
+                      <i class="bi bi-check2-square text-primary me-1"></i>General Preparation &amp; Guidance
+                    </h3>
+                    <p class="small text-muted mb-3">{{ category.preparation }}</p>
+                    <a href="{% url 'appointments:request' %}" class="btn btn-sm btn-outline-primary">
+                      Request Consultation <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+
+      <div class="cta-banner mt-5">
+        <div class="row align-items-center g-3">
+          <div class="col-12 col-lg-8">
+            <h2 class="h4 fw-bold mb-2">Need Help Understanding a Recommended Treatment?</h2>
+            <p class="mb-0">
+              Review our Patient Information FAQs or reach out to the clinic for general guidance.
+            </p>
+          </div>
+          <div class="col-12 col-lg-4">
+            <div class="cta-banner-actions d-flex flex-wrap justify-content-lg-end gap-2">
+              <a href="{% url 'core:contact' %}" class="btn btn-outline-light">
+                Contact Us
+              </a>
+              <a href="{% url 'appointments:request' %}" class="btn btn-primary">
+                Request an Appointment
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}

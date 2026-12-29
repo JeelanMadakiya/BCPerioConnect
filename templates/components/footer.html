@@ -1,0 +1,93 @@
+{% load static %}
+<footer class="public-footer" aria-label="Clinic Footer">
+  <div class="container">
+    <div class="row g-4">
+      <!-- Brand & Intro -->
+      <div class="col-12 col-lg-4">
+        <div class="d-flex align-items-center gap-2 mb-3">
+          <img src="{% static 'images/logo.svg' %}" alt="{{ CLINIC_PROFILE.name }} Logo" width="34" height="34">
+          <span class="fs-5 fw-bold text-white">{{ CLINIC_PROFILE.name }}</span>
+        </div>
+        <p class="mb-3" style="color: #c3d7e2;">
+          {{ CLINIC_PROFILE.short_intro }}
+        </p>
+        <div class="d-flex flex-wrap gap-2">
+          <a href="{% url 'appointments:request' %}" class="btn btn-primary btn-sm">
+            Request an Appointment
+          </a>
+          {% if user.is_authenticated %}
+            <a href="{% url 'core:dashboard' %}" class="btn btn-outline-light btn-sm">
+              Clinic Portal
+            </a>
+          {% else %}
+            <a href="{% url 'accounts:register' %}" class="btn btn-outline-light btn-sm">
+              Patient Registration
+            </a>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Navigation Links -->
+      <div class="col-6 col-md-4 col-lg-2">
+        <h3 class="public-footer-heading">Navigation</h3>
+        <ul class="public-footer-links">
+          <li><a href="{% url 'core:home' %}">Home</a></li>
+          <li><a href="{% url 'core:about' %}">About Clinic</a></li>
+          <li><a href="{% url 'core:patient_information' %}">Patient Information</a></li>
+          <li><a href="{% url 'core:contact' %}">Contact</a></li>
+          <li><a href="{% url 'accounts:register' %}">Patient Registration</a></li>
+          {% if user.is_authenticated %}
+            <li><a href="{% url 'core:dashboard' %}">Clinic Dashboard</a></li>
+          {% else %}
+            <li><a href="{% url 'accounts:login' %}">Staff &amp; Clinic Sign In</a></li>
+          {% endif %}
+        </ul>
+      </div>
+
+      <!-- Treatment Links -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <h3 class="public-footer-heading">Treatments &amp; Care</h3>
+        <ul class="public-footer-links">
+          <li><a href="{% url 'core:periodontal_services' %}">Periodontal Services</a></li>
+          <li><a href="{% url 'core:dental_implants' %}">Dental Implants</a></li>
+          <li><a href="{% url 'core:treatment_information' %}">Treatment Information</a></li>
+          <li><a href="{% url 'appointments:request' %}">Request an Appointment</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact & Opening Hours -->
+      <div class="col-12 col-md-4 col-lg-3">
+        <h3 class="public-footer-heading">Contact &amp; Hours</h3>
+        <ul class="public-footer-links mb-3">
+          <li class="d-flex gap-2">
+            <i class="bi bi-geo-alt mt-1"></i>
+            <span>{{ CLINIC_PROFILE.address }}</span>
+          </li>
+          <li class="d-flex gap-2">
+            <i class="bi bi-telephone mt-1"></i>
+            <span>{{ CLINIC_PROFILE.phone }}</span>
+          </li>
+          <li class="d-flex gap-2">
+            <i class="bi bi-envelope mt-1"></i>
+            <span>{{ CLINIC_PROFILE.email }}</span>
+          </li>
+        </ul>
+        <div class="small" style="color: #b7ccd8;">
+          <div class="fw-semibold text-white mb-1">Opening Hours</div>
+          {% for slot in CLINIC_PROFILE.opening_hours %}
+            <div>{{ slot.hours }}</div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <div class="public-footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
+      <div>
+        &copy; {% now "Y" %} {{ CLINIC_PROFILE.name }}. All rights reserved.
+      </div>
+      <div>
+        General educational content does not replace an in-person dental examination.
+      </div>
+    </div>
+  </div>
+</footer>
