@@ -71,7 +71,7 @@
           <div class="fw-semibold text-truncate small">
             {{ user.get_full_name|default:user.username }}
           </div>
-          <div class="text-muted text-truncate" style="font-size: 0.75rem;">
+          <div class="text-muted text-truncate sidebar-user-role">
             {% if user.profile %}{{ user.profile.get_role_display }}{% else %}Clinic User{% endif %}
           </div>
         </div>

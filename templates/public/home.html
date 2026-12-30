@@ -4,7 +4,7 @@
 {% block title %}{{ CLINIC_PROFILE.name }} | Periodontal Care &amp; Dental Implants{% endblock %}
 
 {% block content %}
-  <!-- 1 & 2. Hero Section with Clinic Introduction and Visual -->
+  <!-- 1 & 2. Hero Section -->
   <section class="public-hero">
     <div class="container">
       <div class="row align-items-center g-4 g-lg-5">
@@ -32,24 +32,36 @@
           </div>
         </div>
         <div class="col-12 col-lg-6">
-          <div class="public-media-frame">
+          <figure class="public-media-frame mb-0">
             <img
               src="{% static APPROVED_IMAGES.hero_clinic.static_path %}"
               alt="{{ APPROVED_IMAGES.hero_clinic.alt }}"
             >
-            <div class="public-media-caption">
-              <i class="bi bi-image me-1"></i>{{ APPROVED_IMAGES.hero_clinic.caption }}
-            </div>
-          </div>
+            <figcaption class="public-media-caption">
+              {{ APPROVED_IMAGES.hero_clinic.caption }}
+            </figcaption>
+          </figure>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 3. Short Introduction About the Clinic -->
+  <!-- Quiet Clinical Scope Strip -->
+  <div class="trust-bar">
+    <div class="container">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <span class="trust-bar-item"><i class="bi bi-clipboard2-pulse"></i>Periodontal Evaluation &amp; Therapy</span>
+        <span class="trust-bar-item"><i class="bi bi-layers"></i>Dental Implant Education</span>
+        <span class="trust-bar-item"><i class="bi bi-arrow-left-right"></i>Dentist Referral Coordination</span>
+        <span class="trust-bar-item"><i class="bi bi-shield-check"></i>Privacy-First Patient Care</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Clinic Introduction -->
   <section class="public-section">
     <div class="container">
-      <div class="row align-items-center g-4">
+      <div class="row align-items-start g-4 g-lg-5">
         <div class="col-12 col-lg-7">
           <span class="text-uppercase small fw-semibold text-primary">About {{ CLINIC_PROFILE.name }}</span>
           <h2 class="public-section-title mt-1">Structured, Patient-Centered Dental Specialty Care</h2>
@@ -59,8 +71,8 @@
             what to expect at every step.
           </p>
           <p class="text-muted mb-4">
-            Before any procedure is scheduled, clinical findings, options, and maintenance needs are
-            reviewed in person during a comprehensive consultation.
+            Before any procedure is scheduled, clinical findings, options, and ongoing maintenance
+            needs are reviewed in person during a comprehensive consultation.
           </p>
           <a href="{% url 'core:about' %}" class="btn btn-outline-primary">
             Learn More About the Clinic <i class="bi bi-arrow-right ms-1"></i>
@@ -69,7 +81,7 @@
         <div class="col-12 col-lg-5">
           <div class="clinic-card">
             <div class="clinic-card-header">
-              <h3 class="clinic-card-title">Quick Clinic Navigation</h3>
+              <h3 class="clinic-card-title">Patient Resources</h3>
             </div>
             <div class="clinic-card-body">
               <div class="d-flex flex-column gap-2">
@@ -97,7 +109,7 @@
     </div>
   </section>
 
-  <!-- 4. Overview of Periodontal Services -->
+  <!-- 4. Periodontal Services Overview -->
   <section class="public-section public-section-alt">
     <div class="container">
       <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
@@ -133,27 +145,27 @@
     </div>
   </section>
 
-  <!-- 5. Dental Implant Information -->
+  <!-- 5. Dental Implants Overview -->
   <section class="public-section">
     <div class="container">
       <div class="row align-items-center g-4 g-lg-5">
         <div class="col-12 col-lg-5">
-          <div class="public-media-frame">
+          <figure class="public-media-frame mb-0">
             <img
               src="{% static APPROVED_IMAGES.dental_implants.static_path %}"
               alt="{{ APPROVED_IMAGES.dental_implants.alt }}"
             >
-            <div class="public-media-caption">
-              <i class="bi bi-info-circle me-1"></i>{{ APPROVED_IMAGES.dental_implants.caption }}
-            </div>
-          </div>
+            <figcaption class="public-media-caption">
+              {{ APPROVED_IMAGES.dental_implants.caption }}
+            </figcaption>
+          </figure>
         </div>
         <div class="col-12 col-lg-7">
           <span class="text-uppercase small fw-semibold text-primary">Tooth Replacement Education</span>
           <h2 class="public-section-title mt-1">Understanding Dental Implants</h2>
           <p class="text-muted mb-3">
-            Dental implants provide a stable foundation for replacement teeth designed to look and
-            function naturally. Suitability and timelines depend on an individual clinical assessment.
+            Dental implants support replacement teeth designed to look and function comfortably.
+            Suitability and treatment stages depend on an individual clinical assessment.
           </p>
           <ul class="info-list mb-4">
             {% for benefit in implant_highlights %}
@@ -176,41 +188,46 @@
     </div>
   </section>
 
-  <!-- 6. Featured Treatment Information -->
+  <!-- 6. Featured Treatment Information (Structured Editorial Directory) -->
   <section class="public-section public-section-alt">
     <div class="container">
-      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
-        <div>
+      <div class="row g-4 g-lg-5 align-items-start">
+        <div class="col-12 col-lg-4">
           <span class="text-uppercase small fw-semibold text-primary">Patient Education</span>
           <h2 class="public-section-title mt-1">Featured Treatment Information</h2>
-          <p class="public-section-subtitle">
-            Browse organized treatment categories and general preparation guidance before your visit.
+          <p class="text-muted mb-4">
+            Browse organized treatment categories and general visit preparation notes before your
+            consultation.
           </p>
+          <a href="{% url 'core:treatment_information' %}" class="btn btn-outline-primary">
+            Full Treatment Information <i class="bi bi-arrow-right ms-1"></i>
+          </a>
         </div>
-        <a href="{% url 'core:treatment_information' %}" class="btn btn-outline-primary text-nowrap">
-          Full Treatment Information <i class="bi bi-arrow-right ms-1"></i>
-        </a>
-      </div>
-
-      <div class="row g-3">
-        {% for category in treatment_categories %}
-          <div class="col-12 col-md-6">
-            <div class="clinic-card h-100">
-              <div class="clinic-card-body">
-                <h3 class="h6 fw-bold mb-2">{{ category.title }}</h3>
-                <p class="small text-muted mb-3">{{ category.overview }}</p>
-                <a href="{% url 'core:treatment_information' %}#cat-{{ category.category_key }}" class="small fw-semibold">
-                  View guidance <i class="bi bi-arrow-right ms-1"></i>
-                </a>
-              </div>
+        <div class="col-12 col-lg-8">
+          <div class="clinic-card">
+            <div class="clinic-card-body">
+              {% for category in treatment_categories %}
+                <div class="editorial-list-row d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2">
+                  <div>
+                    <h3 class="h6 fw-bold mb-1">{{ category.title }}</h3>
+                    <p class="small text-muted mb-0">{{ category.overview }}</p>
+                  </div>
+                  <a
+                    href="{% url 'core:treatment_information' %}#cat-{{ category.category_key }}"
+                    class="small fw-semibold text-nowrap"
+                  >
+                    Read guide <i class="bi bi-arrow-right ms-1"></i>
+                  </a>
+                </div>
+              {% endfor %}
             </div>
           </div>
-        {% endfor %}
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 7. Why Choose Our Clinic -->
+  <!-- 7. Why Choose Our Clinic (Editorial Pillars, Not Repetitive Boxes) -->
   <section class="public-section">
     <div class="container">
       <div class="mb-4">
@@ -224,12 +241,12 @@
       <div class="row g-4">
         {% for item in why_choose_items %}
           <div class="col-12 col-sm-6 col-lg-3">
-            <div class="service-feature-card">
-              <div>
-                <span class="module-icon-box mb-3"><i class="bi {{ item.icon }}"></i></span>
-                <h3 class="h6 fw-bold mb-2">{{ item.title }}</h3>
-                <p class="small text-muted mb-0">{{ item.description }}</p>
+            <div class="editorial-pillar">
+              <div class="d-flex align-items-center gap-2 mb-2 text-primary">
+                <i class="bi {{ item.icon }} fs-5"></i>
+                <h3 class="h6 fw-bold text-dark mb-0">{{ item.title }}</h3>
               </div>
+              <p class="small text-muted mb-0">{{ item.description }}</p>
             </div>
           </div>
         {% endfor %}
@@ -237,7 +254,7 @@
     </div>
   </section>
 
-  <!-- 8. Patient Information Section -->
+  <!-- 8 & 10. Patient Information Preview + Contact Preview -->
   <section class="public-section public-section-alt">
     <div class="container">
       <div class="row align-items-center g-4">
@@ -266,7 +283,6 @@
           </div>
         </div>
 
-        <!-- 10. Contact Information Preview -->
         <div class="col-12 col-lg-5">
           <div class="clinic-card">
             <div class="clinic-card-header">
@@ -306,7 +322,7 @@
     </div>
   </section>
 
-  <!-- 9. Appointment Request Call-to-Action -->
+  <!-- 9. Appointment Request CTA -->
   <section class="public-section">
     <div class="container">
       <div class="cta-banner">

@@ -6,10 +6,10 @@
   <div class="welcome-banner mb-4">
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
       <div>
-        <span class="status-badge status-badge-ready mb-2">Appointments Module Initialized</span>
-        <h2 class="h4 fw-bold mb-1">Appointments Management Foundation</h2>
+        <span class="status-badge status-badge-ready mb-2">Visit Schedule</span>
+        <h2 class="h4 fw-bold mb-1">Appointments</h2>
         <p class="text-muted mb-0">
-          Scheduling foundation linking patients, clinic staff, and periodontal treatments via Django ORM.
+          Scheduled consultations and procedures across patients, clinicians, and treatments.
         </p>
       </div>
       <div class="d-flex gap-2">
@@ -48,8 +48,8 @@
 
   <div class="clinic-card">
     <div class="clinic-card-header">
-      <h3 class="clinic-card-title">Recent Appointments Preview</h3>
-      <span class="small text-muted">Week 1 Foundation</span>
+      <h3 class="clinic-card-title">Recent Appointments</h3>
+      <span class="small text-muted">Latest records</span>
     </div>
     <div class="clinic-card-body p-0">
       {% if appointments %}
@@ -86,7 +86,7 @@
           <div class="empty-state-icon"><i class="bi bi-calendar2-check"></i></div>
           <h4 class="h6 fw-bold text-dark">No Appointments Scheduled Yet</h4>
           <p class="small mb-0">
-            The <code>Appointment</code> model, forms, and admin registration are initialized and ready for upcoming scheduling workflows.
+            Scheduled appointments will appear here once added by clinic staff.
           </p>
         </div>
       {% endif %}

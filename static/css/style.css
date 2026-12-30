@@ -888,6 +888,92 @@ a:hover {
   color: #9fb8c7;
 }
 
+.public-footer-copy {
+  color: #c3d7e2;
+}
+
+.public-footer-hours {
+  color: #b7ccd8;
+}
+
+/* Editorial / De-Slop Utility Classes (eliminates inline styles) */
+.avatar-md {
+  width: 44px;
+  height: 44px;
+  font-size: 0.95rem;
+}
+
+.avatar-lg {
+  width: 52px;
+  height: 52px;
+  font-size: 1.1rem;
+}
+
+.sidebar-user-role {
+  font-size: 0.75rem;
+}
+
+.section-kicker {
+  letter-spacing: 0.04em;
+}
+
+.prep-callout {
+  background-color: #f6fafb;
+  border: 1px solid #dfe9ed;
+  border-radius: 10px;
+  padding: 1rem 1.15rem;
+}
+
+.trust-bar {
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--bcp-border);
+  padding: 0.95rem 0;
+}
+
+.trust-bar-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #324a5b;
+}
+
+.trust-bar-item i {
+  color: var(--bcp-primary);
+}
+
+.editorial-pillar {
+  border-top: 2px solid var(--bcp-primary);
+  padding-top: 1.15rem;
+  height: 100%;
+}
+
+.editorial-list-row {
+  padding: 1.15rem 0;
+  border-bottom: 1px solid var(--bcp-border);
+}
+
+.editorial-list-row:first-child {
+  padding-top: 0;
+}
+
+.editorial-list-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+/* Anti-spam honeypot field visually hidden from human users */
+.honeypot-field {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
 /* ==========================================================================
    Responsive Behavior (Legacy Portal Fallbacks — Extended in responsive.css)
    ========================================================================== */

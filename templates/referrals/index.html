@@ -6,10 +6,10 @@
   <div class="welcome-banner mb-4">
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
       <div>
-        <span class="status-badge status-badge-ready mb-2">Referrals Module Initialized</span>
-        <h2 class="h4 fw-bold mb-1">Patient Referrals Foundation</h2>
+        <span class="status-badge status-badge-ready mb-2">Referral Intake</span>
+        <h2 class="h4 fw-bold mb-1">Referrals</h2>
         <p class="text-muted mb-0">
-          Structured intake foundation for incoming and specialist dental referrals linked to patient records.
+          Incoming specialist referrals from partner clinics and referring dentists.
         </p>
       </div>
       <div class="d-flex gap-2">
@@ -48,8 +48,8 @@
 
   <div class="clinic-card">
     <div class="clinic-card-header">
-      <h3 class="clinic-card-title">Recent Referrals Preview</h3>
-      <span class="small text-muted">Week 1 Foundation</span>
+      <h3 class="clinic-card-title">Recent Referrals</h3>
+      <span class="small text-muted">Latest records</span>
     </div>
     <div class="clinic-card-body p-0">
       {% if referrals %}
@@ -86,7 +86,7 @@
           <div class="empty-state-icon"><i class="bi bi-arrow-left-right"></i></div>
           <h4 class="h6 fw-bold text-dark">No Referrals Logged Yet</h4>
           <p class="small mb-0">
-            The <code>Referral</code> model, forms, and admin interface are initialized and ready for upcoming referral workflows.
+            Patient referrals recorded by clinic staff will appear here.
           </p>
         </div>
       {% endif %}

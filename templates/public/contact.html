@@ -119,6 +119,10 @@
 
               <form method="post" action="{% url 'core:contact' %}" novalidate>
                 {% csrf_token %}
+                <div class="honeypot-field" aria-hidden="true">
+                  <label for="{{ form.website.id_for_label }}">Leave this field blank</label>
+                  {{ form.website }}
+                </div>
 
                 <div class="row g-3">
                   <div class="col-12 col-sm-6">

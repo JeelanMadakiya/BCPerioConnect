@@ -83,26 +83,26 @@ def get_clinic_profile() -> dict:
 APPROVED_IMAGES = {
     "hero_clinic": {
         "static_path": "images/clinic-hero-placeholder.svg",
-        "alt": "BCPerioConnect clinical reception and periodontal consultation placeholder graphic",
-        "caption": "Image placeholder — Replace with approved clinic photography in static/images/ or media/",
+        "alt": "BCPerioConnect clinical consultation suite illustration",
+        "caption": "Illustrative clinical graphic — official clinic photography pending.",
         "is_placeholder": True,
     },
     "about_clinic": {
         "static_path": "images/clinic-about-placeholder.svg",
-        "alt": "BCPerioConnect dental treatment suite and sterilization area placeholder graphic",
-        "caption": "Image placeholder — Replace with approved clinic facility photograph",
+        "alt": "BCPerioConnect treatment environment illustration",
+        "caption": "Illustrative facility graphic — official clinic photograph pending.",
         "is_placeholder": True,
     },
     "periodontal_care": {
         "static_path": "images/periodontal-care-placeholder.svg",
-        "alt": "Periodontal gum health and evaluation educational illustration placeholder",
-        "caption": "Educational illustration placeholder — Replace with clinic-approved periodontal imagery",
+        "alt": "Periodontal gum health and evaluation educational diagram",
+        "caption": "Educational periodontal diagram — clinic-approved imagery can be configured in clinic_config.py.",
         "is_placeholder": True,
     },
     "dental_implants": {
         "static_path": "images/dental-implants-placeholder.svg",
-        "alt": "Dental implant structure educational illustration placeholder",
-        "caption": "Educational illustration placeholder — Replace with clinic-approved implant imagery",
+        "alt": "Three-part dental implant educational diagram",
+        "caption": "Educational implant diagram — clinic-approved imagery can be configured in clinic_config.py.",
         "is_placeholder": True,
     },
 }
@@ -110,7 +110,7 @@ APPROVED_IMAGES = {
 
 PUBLIC_NAV_ITEMS = [
     {"key": "home", "label": "Home", "url_name": "core:home"},
-    {"key": "about", "label": "About Clinic", "url_name": "core:about"},
+    {"key": "about", "label": "About", "url_name": "core:about"},
     {
         "key": "periodontal_services",
         "label": "Periodontal Services",

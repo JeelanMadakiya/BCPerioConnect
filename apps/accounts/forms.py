@@ -2,7 +2,11 @@ import re
 
 from django import forms
 from django.contrib.auth import get_user_model
-from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
+from django.contrib.auth.forms import (
+    AuthenticationForm,
+    PasswordChangeForm,
+    UserCreationForm,
+)
 
 from .models import UserProfile
 
@@ -47,7 +51,7 @@ class ClinicLoginForm(AuthenticationForm):
 
 
 class UserRegistrationForm(UserCreationForm):
-    """Registration foundation form creating a User and configuring their UserProfile."""
+    """Registration form creating a non-privileged User and configuring their UserProfile."""
 
     first_name = forms.CharField(
         max_length=80,
@@ -138,9 +142,10 @@ class UserRegistrationForm(UserCreationForm):
 
     def clean_phone(self) -> str:
         phone = self.cleaned_data.get("phone", "").strip()
-        if phone and not PHONE_PATTERN.match(phone):
+        digits = re.sub(r"\D", "", phone)
+        if phone and (not PHONE_PATTERN.match(phone) or not (7 <= len(digits) <= 15)):
             raise forms.ValidationError(
-                "Enter a valid phone number (7 to 20 digits, optional +, spaces, or hyphens)."
+                "Enter a valid phone number containing 7 to 15 digits."
             )
         return phone
 
@@ -149,12 +154,19 @@ class UserRegistrationForm(UserCreationForm):
         user.first_name = self.cleaned_data["first_name"].strip()
         user.last_name = self.cleaned_data["last_name"].strip()
         user.email = self.cleaned_data["email"]
+        # Explicitly prevent privilege escalation through public registration.
+        user.is_staff = False
+        user.is_superuser = False
         if commit:
             user.save()
             profile, _ = UserProfile.objects.get_or_create(user=user)
-            profile.role = self.cleaned_data["role"]
+            selected_role = self.cleaned_data["role"]
+            if selected_role == UserProfile.Role.ADMIN:
+                selected_role = UserProfile.Role.STAFF
+            profile.role = selected_role
             profile.department = self.cleaned_data.get("department", "").strip()
             profile.phone = self.cleaned_data.get("phone", "").strip()
+            profile.is_verified = False
             profile.save()
         return user
 
@@ -208,8 +220,18 @@ class UserProfileUpdateForm(forms.ModelForm):
 
     def clean_phone(self) -> str:
         phone = self.cleaned_data.get("phone", "").strip()
-        if phone and not PHONE_PATTERN.match(phone):
+        digits = re.sub(r"\D", "", phone)
+        if phone and (not PHONE_PATTERN.match(phone) or not (7 <= len(digits) <= 15)):
             raise forms.ValidationError(
-                "Enter a valid phone number (7 to 20 digits, optional +, spaces, or hyphens)."
+                "Enter a valid phone number containing 7 to 15 digits."
             )
         return phone
+
+
+class ClinicPasswordChangeForm(PasswordChangeForm):
+    """Bootstrap-styled password change form for authenticated users."""
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for field in self.fields.values():
+            field.widget.attrs.update({"class": "form-control"})

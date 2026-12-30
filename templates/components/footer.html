@@ -8,7 +8,7 @@
           <img src="{% static 'images/logo.svg' %}" alt="{{ CLINIC_PROFILE.name }} Logo" width="34" height="34">
           <span class="fs-5 fw-bold text-white">{{ CLINIC_PROFILE.name }}</span>
         </div>
-        <p class="mb-3" style="color: #c3d7e2;">
+        <p class="mb-3 public-footer-copy">
           {{ CLINIC_PROFILE.short_intro }}
         </p>
         <div class="d-flex flex-wrap gap-2">
@@ -72,7 +72,7 @@
             <span>{{ CLINIC_PROFILE.email }}</span>
           </li>
         </ul>
-        <div class="small" style="color: #b7ccd8;">
+        <div class="small public-footer-hours">
           <div class="fw-semibold text-white mb-1">Opening Hours</div>
           {% for slot in CLINIC_PROFILE.opening_hours %}
             <div>{{ slot.hours }}</div>

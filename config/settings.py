@@ -16,31 +16,44 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
 
 
-def _get_bool_env(name: str, default: bool = False) -> bool:
-    raw = os.getenv(name)
-    if raw is None:
-        return default
-    return raw.strip().lower() in {"1", "true", "yes", "on"}
+def _get_bool_env(*names: str, default: bool = False) -> bool:
+    for name in names:
+        raw = os.getenv(name)
+        if raw is not None:
+            return raw.strip().lower() in {"1", "true", "yes", "on"}
+    return default
 
 
-# Core security settings
-DEBUG = _get_bool_env("DJANGO_DEBUG", default=True)
+# Core security settings (supports both SECRET_KEY/DEBUG and DJANGO_* prefixes)
+DEBUG = _get_bool_env("DEBUG", "DJANGO_DEBUG", default=True)
 
-_env_secret_key = os.getenv("DJANGO_SECRET_KEY")
+_env_secret_key = (
+    os.getenv("SECRET_KEY") or os.getenv("DJANGO_SECRET_KEY") or ""
+).strip()
 if _env_secret_key:
+    if not DEBUG and (
+        len(_env_secret_key) < 50 or _env_secret_key.startswith("django-insecure-")
+    ):
+        raise ImproperlyConfigured(
+            "Production SECRET_KEY must be at least 50 characters and not use the "
+            "'django-insecure-' prefix."
+        )
     SECRET_KEY = _env_secret_key
 elif DEBUG:
-    # Local development fallback only. Production must set DJANGO_SECRET_KEY.
-    SECRET_KEY = "django-insecure-local-dev-only-set-django-secret-key-in-env"
+    # Local development fallback only. Production must set SECRET_KEY in .env.
+    SECRET_KEY = "django-insecure-local-dev-only-set-secret-key-in-env"
 else:
     raise ImproperlyConfigured(
-        "DJANGO_SECRET_KEY environment variable is required when DJANGO_DEBUG is False."
+        "SECRET_KEY environment variable is required when DEBUG is False."
     )
 
+_raw_allowed_hosts = (
+    os.getenv("ALLOWED_HOSTS")
+    or os.getenv("DJANGO_ALLOWED_HOSTS")
+    or "127.0.0.1,localhost"
+)
 ALLOWED_HOSTS = [
-    host.strip()
-    for host in os.getenv("DJANGO_ALLOWED_HOSTS", "127.0.0.1,localhost").split(",")
-    if host.strip()
+    host.strip() for host in _raw_allowed_hosts.split(",") if host.strip()
 ]
 
 CSRF_TRUSTED_ORIGINS = [
@@ -83,6 +96,7 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    "apps.core.middleware.SecurityHeadersMiddleware",
 ]
 
 ROOT_URLCONF = "config.urls"
@@ -120,6 +134,15 @@ DATABASES = {
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 
+# Cache (used for lightweight login/form rate limiting)
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.locmem.LocMemCache",
+        "LOCATION": "bcperioconnect-local-cache",
+    }
+}
+
+
 # Password validation
 AUTH_PASSWORD_VALIDATORS = [
     {
@@ -127,6 +150,7 @@ AUTH_PASSWORD_VALIDATORS = [
     },
     {
         "NAME": "django.contrib.auth.password_validation.MinimumLengthValidator",
+        "OPTIONS": {"min_length": 8},
     },
     {
         "NAME": "django.contrib.auth.password_validation.CommonPasswordValidator",
@@ -137,7 +161,7 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 
-# Authentication & Session Management
+# Authentication, Session & Security Headers
 LOGIN_URL = "accounts:login"
 LOGIN_REDIRECT_URL = "core:dashboard"
 LOGOUT_REDIRECT_URL = "core:home"
@@ -148,15 +172,34 @@ SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = "Lax"
 SESSION_EXPIRE_AT_BROWSER_CLOSE = False
 
-CSRF_COOKIE_HTTPONLY = False
+CSRF_COOKIE_HTTPONLY = True
 CSRF_COOKIE_SAMESITE = "Lax"
+
+# Always-on defense-in-depth HTTP headers
+X_FRAME_OPTIONS = "DENY"
+SECURE_CONTENT_TYPE_NOSNIFF = True
+SECURE_REFERRER_POLICY = "same-origin"
+SECURE_CROSS_ORIGIN_OPENER_POLICY = "same-origin"
+
+# Request body & upload limits (5 MB) to mitigate DoS
+DATA_UPLOAD_MAX_MEMORY_SIZE = 5 * 1024 * 1024
+FILE_UPLOAD_MAX_MEMORY_SIZE = 5 * 1024 * 1024
+
+# Rate-limiting defaults
+AUTH_LOGIN_MAX_ATTEMPTS = int(os.getenv("AUTH_LOGIN_MAX_ATTEMPTS", 5))
+AUTH_LOGIN_WINDOW_SECONDS = int(os.getenv("AUTH_LOGIN_WINDOW_SECONDS", 300))
+PUBLIC_FORM_MAX_SUBMISSIONS = int(os.getenv("PUBLIC_FORM_MAX_SUBMISSIONS", 10))
+PUBLIC_FORM_WINDOW_SECONDS = int(os.getenv("PUBLIC_FORM_WINDOW_SECONDS", 900))
 
 if not DEBUG:
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
-    SECURE_BROWSER_XSS_FILTER = True
-    SECURE_CONTENT_TYPE_NOSNIFF = True
-    X_FRAME_OPTIONS = "DENY"
+    SECURE_SSL_REDIRECT = _get_bool_env("SECURE_SSL_REDIRECT", default=True)
+    SECURE_HSTS_SECONDS = int(os.getenv("SECURE_HSTS_SECONDS", 31536000))
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+    SECURE_HSTS_PRELOAD = True
+    if _get_bool_env("USE_X_FORWARDED_PROTO", default=False):
+        SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
 
 # Internationalization & Indian Localization
@@ -190,12 +233,24 @@ MESSAGE_TAGS = {
 }
 
 
-# Email (console backend for local development)
-MAILERS = {
-    "default": {
-        "BACKEND": "django.core.mail.backends.console.EmailBackend",
-    },
-}
+# Email configuration: console backend in local development, SMTP in production
+if DEBUG:
+    MAILERS = {
+        "default": {
+            "BACKEND": "django.core.mail.backends.console.EmailBackend",
+        },
+    }
+else:
+    MAILERS = {
+        "default": {
+            "BACKEND": "django.core.mail.backends.smtp.EmailBackend",
+            "HOST": os.getenv("EMAIL_HOST", ""),
+            "PORT": int(os.getenv("EMAIL_PORT", 587)),
+            "USE_TLS": _get_bool_env("EMAIL_USE_TLS", default=True),
+            "USER": os.getenv("EMAIL_HOST_USER", ""),
+            "PASSWORD": os.getenv("EMAIL_HOST_PASSWORD", ""),
+        },
+    }
 
 
 # Clinic Application Metadata
@@ -203,4 +258,4 @@ CLINIC_APP_NAME = os.getenv("CLINIC_NAME", "BCPerioConnect")
 CLINIC_TAGLINE = os.getenv(
     "CLINIC_TAGLINE", "Periodontal Care & Dental Implant Specialty Clinic"
 )
-CLINIC_VERSION = "0.2.0 (Week 2 Public Website)"
+CLINIC_VERSION = "1.0"

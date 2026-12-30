@@ -1,5 +1,6 @@
 import logging
 
+from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth import get_user_model
 from django.contrib.auth.decorators import login_required
@@ -20,6 +21,12 @@ from .clinic_config import (
     WHY_CHOOSE_ITEMS,
 )
 from .forms import ContactInquiryForm
+from .security import (
+    get_client_ip,
+    is_rate_limited,
+    record_rate_limit_hit,
+    sanitize_for_log,
+)
 
 User = get_user_model()
 logger = logging.getLogger(__name__)
@@ -109,24 +116,41 @@ def treatment_information(request):
 
 
 def contact(request):
-    """Public Contact page with validated inquiry form and safe local handling."""
+    """Public Contact page with rate limiting, honeypot, and sanitized local logging."""
     initial_data = {}
     prefill_subject = request.GET.get("subject", "").strip()
     if prefill_subject:
         initial_data["subject"] = prefill_subject[:150]
 
     if request.method == "POST":
+        client_ip = get_client_ip(request)
+        limit = getattr(settings, "PUBLIC_FORM_MAX_SUBMISSIONS", 10)
+        window = getattr(settings, "PUBLIC_FORM_WINDOW_SECONDS", 900)
+        if is_rate_limited("contact", client_ip, limit):
+            form = ContactInquiryForm(request.POST)
+            form.add_error(
+                None,
+                "Too many inquiries submitted recently. Please wait a few minutes and try again.",
+            )
+            return render(
+                request,
+                "public/contact.html",
+                {"page_title": "Contact", "form": form},
+                status=429,
+            )
+
         form = ContactInquiryForm(request.POST)
         if form.is_valid():
+            record_rate_limit_hit("contact", client_ip, window)
             cleaned = form.cleaned_data
-            # Local development safe handling: log inquiry without falsely claiming
-            # that an external email has been delivered.
+            # Local development safe handling: sanitize control characters before
+            # logging and never falsely claim an external email was dispatched.
             logger.info(
-                "BCPerioConnect local contact inquiry received | name=%s | email=%s | phone=%s | subject=%s",
-                cleaned["name"],
-                cleaned["email"],
-                cleaned["phone"],
-                cleaned["subject"],
+                "BCPerioConnect local contact inquiry | name=%s | email=%s | phone=%s | subject=%s",
+                sanitize_for_log(cleaned["name"], 100),
+                sanitize_for_log(cleaned["email"], 150),
+                sanitize_for_log(cleaned["phone"], 20),
+                sanitize_for_log(cleaned["subject"], 150),
             )
             messages.success(
                 request,
@@ -160,7 +184,7 @@ def patient_information(request):
 
 @login_required
 def dashboard(request):
-    """Protected internal Clinic Management Dashboard (Week 1 foundation)."""
+    """Protected internal Clinic Management Dashboard."""
     module_counts = {
         "patients": Patient.objects.count(),
         "appointments": Appointment.objects.count(),

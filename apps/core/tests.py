@@ -1,9 +1,11 @@
 from django.conf import settings
 from django.contrib.auth import get_user_model
-from django.test import Client, RequestFactory, TestCase
+from django.core.cache import cache
+from django.test import Client, RequestFactory, TestCase, override_settings
 from django.urls import reverse
 
 from apps.core import views as core_views
+from apps.core.security import sanitize_for_log
 from apps.patients.models import Patient
 from apps.treatments.models import Treatment
 
@@ -34,7 +36,23 @@ class CoreConfigurationAndDashboardTests(TestCase):
         self.assertEqual(settings.LANGUAGE_CODE, "en-in")
         self.assertIn("django.middleware.csrf.CsrfViewMiddleware", settings.MIDDLEWARE)
         self.assertTrue(settings.STATIC_URL)
+        self.assertTrue(settings.STATICFILES_DIRS)
+        self.assertTrue(settings.STATIC_ROOT)
         self.assertTrue(settings.MEDIA_URL)
+        self.assertTrue(settings.MEDIA_ROOT)
+        self.assertTrue(settings.SECRET_KEY)
+        # Ensure no custom application conflicts with django.contrib.admin
+        self.assertIn("django.contrib.admin", settings.INSTALLED_APPS)
+        self.assertNotIn("apps.admin", settings.INSTALLED_APPS)
+
+    def test_static_and_media_paths_configured_on_disk(self):
+        self.assertTrue(settings.STATICFILES_DIRS[0].exists())
+        self.assertTrue((settings.STATICFILES_DIRS[0] / "css" / "style.css").exists())
+        self.assertTrue(
+            (settings.STATICFILES_DIRS[0] / "css" / "responsive.css").exists()
+        )
+        self.assertTrue((settings.STATICFILES_DIRS[0] / "js" / "main.js").exists())
+        self.assertTrue(settings.MEDIA_ROOT.exists())
 
     def test_dashboard_requires_authentication(self):
         url = reverse("core:dashboard")
@@ -106,6 +124,12 @@ class CoreConfigurationAndDashboardTests(TestCase):
 
 class PublicClinicWebsiteTests(TestCase):
     """Test Week 2 public clinic website pages, links, ORM integration, and contact form."""
+
+    def setUp(self):
+        cache.clear()
+
+    def tearDown(self):
+        cache.clear()
 
     PUBLIC_ROUTES = [
         ("core:home", "public/home.html"),
@@ -254,3 +278,60 @@ class PublicClinicWebsiteTests(TestCase):
             },
         )
         self.assertEqual(response.status_code, 403)
+
+    def test_contact_form_honeypot_rejects_bot_submission(self):
+        response = self.client.post(
+            reverse("core:contact"),
+            {
+                "website": "https://spam-bot.invalid",
+                "name": "Bot User",
+                "email": "bot@example.com",
+                "phone": "+91 98765 43210",
+                "subject": "Automated Spam",
+                "message": "This automated message should be rejected by the honeypot.",
+            },
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("website", response.context["form"].errors)
+
+    @override_settings(PUBLIC_FORM_MAX_SUBMISSIONS=2)
+    def test_contact_form_rate_limiting_returns_429(self):
+        payload = {
+            "name": "Rate Test",
+            "email": "rate@example.com",
+            "phone": "+91 98765 43210",
+            "subject": "General Question",
+            "message": "Checking rate limiting behavior on public inquiry endpoint.",
+        }
+        url = reverse("core:contact")
+        self.assertEqual(self.client.post(url, payload).status_code, 302)
+        self.assertEqual(self.client.post(url, payload).status_code, 302)
+        blocked = self.client.post(url, payload)
+        self.assertEqual(blocked.status_code, 429)
+
+    def test_security_headers_and_private_cache_control(self):
+        public_resp = self.client.get(reverse("core:home"))
+        self.assertEqual(public_resp["X-Frame-Options"], "DENY")
+        self.assertEqual(public_resp["X-Content-Type-Options"], "nosniff")
+        self.assertEqual(public_resp["Referrer-Policy"], "same-origin")
+        self.assertEqual(public_resp["Cross-Origin-Opener-Policy"], "same-origin")
+        self.assertIn("frame-ancestors 'none'", public_resp["Content-Security-Policy"])
+        self.assertIn("object-src 'none'", public_resp["Content-Security-Policy"])
+        self.assertIn("camera=()", public_resp["Permissions-Policy"])
+
+        user = User.objects.create_user(
+            username="sec_user",
+            email="sec@bcperio.in",
+            password="ClinicPassword123!",
+        )
+        self.client.force_login(user)
+        private_resp = self.client.get(reverse("core:dashboard"))
+        self.assertIn("no-store", private_resp["Cache-Control"])
+        self.assertEqual(private_resp["Pragma"], "no-cache")
+
+    def test_sanitize_for_log_strips_crlf_injection(self):
+        dirty = "Alice\r\nFAKE LOG ENTRY\t\x00Admin"
+        cleaned = sanitize_for_log(dirty)
+        self.assertNotIn("\r", cleaned)
+        self.assertNotIn("\n", cleaned)
+        self.assertEqual(cleaned, "Alice FAKE LOG ENTRY Admin")

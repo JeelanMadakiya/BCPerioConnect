@@ -6,7 +6,21 @@ PHONE_PATTERN = re.compile(r"^[+\d][\d\s\-()]{6,19}$")
 
 
 class ContactInquiryForm(forms.Form):
-    """Public clinic contact inquiry form with strict validation."""
+    """Public clinic contact inquiry form with strict validation and bot honeypot."""
+
+    # Invisible honeypot field left blank by human visitors.
+    website = forms.CharField(
+        required=False,
+        label="Website",
+        widget=forms.TextInput(
+            attrs={
+                "class": "honeypot-field",
+                "tabindex": "-1",
+                "autocomplete": "off",
+                "aria-hidden": "true",
+            }
+        ),
+    )
 
     name = forms.CharField(
         label="Full Name",
@@ -97,6 +111,12 @@ class ContactInquiryForm(forms.Form):
             }
         ),
     )
+
+    def clean_website(self) -> str:
+        value = self.cleaned_data.get("website", "").strip()
+        if value:
+            raise forms.ValidationError("Invalid form submission.")
+        return value
 
     def clean_name(self) -> str:
         name = self.cleaned_data["name"].strip()
