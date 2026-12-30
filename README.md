@@ -7,16 +7,6 @@ Project Name:
 BC Perio Connect – Dental Clinic and Patient Management System
 
 Week 1 – Project Initialization and Django Setup
-
-GitHub Repository:
-[To be added manually by me]
-
-Week 2 – Public Website and Dental Treatment Information
-
-GitHub Repository:
-[To be added manually by me]
-```
-
 ---
 
 ## 1. Project Overview
